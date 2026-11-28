@@ -5,7 +5,6 @@ function nd()
 }
 
 alias c="cp -pv"
-alias d="ls -la"
 alias e="emacsclient -n"
 alias hd="od -A x -t x1z -v"
 alias t=cat
