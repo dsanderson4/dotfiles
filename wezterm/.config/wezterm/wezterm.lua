@@ -12,7 +12,7 @@ config.leader = {
   timeout_milliseconds = 2000,
 }
 
-config.font = wezterm.font 'Lucida Console for Powerline'
+config.font = wezterm.font 'Hack Nerd Font Mono'
 config.font_size = 9.0
 
 -- This is where you actually apply your config choices
