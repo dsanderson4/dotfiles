@@ -1,9 +1,8 @@
-# Directory navigation, the zsh counterpart of powershell/psinit/05-navigate.ps1.
+# Directory navigation, the zsh counterpart of powershell/psinit/50-navigate.ps1.
 #
-# The PowerShell version keeps its own MRU history file by wrapping cd; here
-# zoxide does that job. Its hook records every directory change (cd, pushd,
-# z, the functions below...) in its own frecency database, so cd stays the
-# builtin.
+# zoxide keeps the directory history. Its hook records every directory change
+# (cd, pushd, z, the functions below...) in its own frecency database, so cd
+# stays the builtin.
 #
 #   z FOO       jump to the best-ranked directory matching FOO
 #   zi / cdh    pick from the history with fzf (cdh as in PowerShell)

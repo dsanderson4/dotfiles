@@ -1,50 +1,39 @@
-$global:DirHistoryFile = "$env:USERPROFILE\.dir_history.txt"
-$global:DirHistoryMax = 1000
+# Directory navigation; zsh/.config/zsh/50-navigate.zsh is the zsh counterpart.
+#
+# zoxide keeps the directory history. Its hook runs from the prompt and
+# records the current directory whenever it has changed, so it catches cd,
+# Set-Location, Push-Location, z and the functions below alike, and cd stays
+# the built-in alias.
+#
+#   z FOO       jump to the best-ranked directory matching FOO
+#   zi / cdh    pick from the history with fzf
+#   cdp         back to the previous directory (repeat to toggle)
+#   up [N]      up N levels, or pick an ancestor from a menu
+#   cdf [ROOT] [QUERY]  fuzzy-find a directory below ROOT with fd + fzf
+#   dn [DIR]    browse into subdirectories with fzf (see Invoke-DirNavigator)
+#
+# The numeric prefix puts this file after 13-posh.ps1 on purpose: zoxide
+# installs its hook by wrapping the prompt function, and oh-my-posh replaces
+# the prompt function, which would drop the hook if it came later.
 
-# Initialize the file if it doesn't exist
-if (-not (Test-Path $global:DirHistoryFile)) {
-    New-Item -ItemType File -Path $global:DirHistoryFile | Out-Null
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& { (zoxide init powershell | Out-String) })
+    Set-Alias cdh __zoxide_zi
 }
 
-function Set-LocationWithHistory {
-    param([string]$Path)
-    $global:PrevDir = (Get-Location).Path
-    Set-Location $Path
-    $current = (Get-Location).Path
-    if (Test-Path $global:DirHistoryFile) {
-        $lines = Get-Content $global:DirHistoryFile | Where-Object { $_ -ne $current }
-    } else {
-        $lines = @()
+# Remember the directory each location change leaves, for cdp. Unlike
+# `cd -`, which steps further back through the location stack each time,
+# this lets repeated cdp calls toggle between two directories.
+$ExecutionContext.InvokeCommand.LocationChangedAction = {
+    param($sender, $e)
+    if ($e.OldPath.Provider.Name -eq 'FileSystem') {
+        $global:PrevDir = $e.OldPath.ProviderPath
     }
-    @($current) + $lines |
-        Select-Object -First $global:DirHistoryMax |
-        Set-Content $global:DirHistoryFile
-}
-
-Remove-Item alias:cd -Force
-
-function cd {
-    param(
-        [ArgumentCompleter({
-            param($cmd, $param, $word)
-            [System.Management.Automation.CompletionCompleters]::CompleteFilename($word) |
-                Where-Object { $_.ResultType -eq 'ProviderContainer' }
-        })]
-        [string]$Path
-    )
-    Set-LocationWithHistory $Path
-}
-
-function cdh {
-    param([string]$Query = '')
-    if (-not (Test-Path $global:DirHistoryFile)) { Write-Warning "No directory history"; return }
-    $selected = Get-Content $global:DirHistoryFile | fzf --layout=reverse --query $Query
-    if ($selected) { Set-LocationWithHistory $selected }
 }
 
 function cdp {
     if (-not $global:PrevDir) { Write-Warning "No previous directory"; return }
-    Set-LocationWithHistory $global:PrevDir
+    Set-Location -LiteralPath $global:PrevDir
 }
 
 function up {
@@ -56,7 +45,7 @@ function up {
             $target = Split-Path $target -Parent
             if (-not $target) { break }
         }
-        if ($target) { Set-LocationWithHistory $target }
+        if ($target) { Set-Location -LiteralPath $target }
         return
     }
 
@@ -123,7 +112,7 @@ function up {
             if ($selected -gt 0) { $selected-- }
         } elseif ($key.Key -eq [ConsoleKey]::Enter) {
             ClearMenu
-            Set-LocationWithHistory $dirs[$selected]
+            Set-Location -LiteralPath $dirs[$selected]
             return
         } elseif ($key.Key -eq [ConsoleKey]::Escape -or
                   ($isCtrl -and $key.Key -eq [ConsoleKey]::C)) {
@@ -139,7 +128,7 @@ function cdf {
     param([string]$Root = '.', [string]$Query = '')
     $dir = fd --type d --no-ignore --exclude .git --exclude node_modules . $Root |
         fzf --height 40% --reverse --query $Query
-    if ($dir) { Set-LocationWithHistory $dir }
+    if ($dir) { Set-Location -LiteralPath $dir }
 }
 
 function Invoke-DirNavigator {
@@ -184,7 +173,7 @@ function Invoke-DirNavigator {
                 } else {
                     Join-Path $currentDir $selection
                 }
-                Set-LocationWithHistory $target
+                Set-Location -LiteralPath $target
                 return
             }
         }

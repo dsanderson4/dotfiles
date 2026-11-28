@@ -41,8 +41,8 @@ everywhere:
   locally if none is running. Also points Lazygit at its Unix config
   overlay. Skipped if nvim isn't installed.
 - 50-navigate.zsh: Directory navigation, ported from
-  `powershell/psinit/05-navigate.ps1`. zoxide stands in for the PowerShell
-  MRU history file (`z`, `zi`, and `cdh` = `zi`). Also `cdp` (previous
+  `powershell/psinit/50-navigate.ps1`. Both use zoxide for the directory
+  history (`z`, `zi`, and `cdh` = `zi`). Also `cdp` (previous
   directory), `up [N]` (fzf picks an ancestor), `cdf` (fd + fzf), and `dn`
   (fzf directory browser). Needs `zoxide`, `fzf` and `fd` installed
   (`pacman -S zoxide fzf fd` / `brew install zoxide fzf fd`). Without
