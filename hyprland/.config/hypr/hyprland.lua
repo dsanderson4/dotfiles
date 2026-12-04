@@ -53,11 +53,15 @@ local terminal = "ghostty"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
--- Mirrors the i3 autolaunch section.
+-- Noctalia is the whole shell layer: bar, launcher, notifications, tray,
+-- network/bluetooth widgets, polkit agent, OSDs, lock screen and session
+-- menu. It replaces what used to be started here individually:
+--   waybar          -> Noctalia bar
+--   nm-applet       -> Noctalia network widget / control center
+--   hyprpolkitagent -> Noctalia's built-in polkit agent (two agents conflict)
+-- Its config lives in ~/.config/noctalia/ (TOML, hot-reloaded).
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("nm-applet")
-    hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
-    hl.exec_cmd("waybar") -- config: waybar/ in this repo
+    hl.exec_cmd("noctalia --daemon")
 end)
 
 

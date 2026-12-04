@@ -25,7 +25,7 @@ non-trivial changes in a given directory.
   See the tool's `README.md` for install-order caveats (e.g. PowerShell's
   requires deleting `$PROFILE` first).
 - **Linux/Mac/WSL/MSYS2**: use GNU Stow from the repo root for emacs, vim,
-  neovim, kitty, i3, rofi, and zsh (each directory is already laid out as a stow package).
+  neovim, kitty, i3, rofi, noctalia, and zsh (each directory is already laid out as a stow package).
   Stow packages that also contain repo-only files (`install.ps1`, etc.) have a
   `.stow-local-ignore` so those aren't linked into `$HOME`. That file replaces
   stow's built-in ignore list, so it repeats the defaults.
