@@ -84,10 +84,6 @@ elseif wezterm.target_triple == "x86_64-unknown-linux-gnu" then
     })
     table.insert(config.launch_menu,
     {
-        label = "bash", args = {"bash", "-l"}
-    })
-    table.insert(config.launch_menu,
-    {
         label = "Lazygit",
         args = { "lazygit" }
     })
@@ -98,8 +94,22 @@ elseif wezterm.target_triple == "x86_64-unknown-linux-gnu" then
     })
     table.insert(config.launch_menu,
     {
+        label = "Yazi",
+        args = { "yazi" }
+    })
+    table.insert(config.launch_menu,
+    {
+        label = "htop",
+        args = { "htop" }
+    })
+    table.insert(config.launch_menu,
+    {
         label = "Vifm",
         args = { "vifm" }
+    })
+    table.insert(config.launch_menu,
+    {
+        label = "bash", args = {"bash", "-l"}
     })
 elseif wezterm.target_triple == "x86_64-apple-darwin" or wezterm.target_triple == "aarch64-apple-darwin"  then
     config.font_size = 12.0
@@ -119,10 +129,6 @@ elseif wezterm.target_triple == "x86_64-apple-darwin" or wezterm.target_triple =
     })
     table.insert(config.launch_menu,
     {
-        label = "bash", args = {"bash", "-l"}
-    })
-    table.insert(config.launch_menu,
-    {
         label = "Lazygit",
         args = { "lazygit" }
     })
@@ -133,8 +139,22 @@ elseif wezterm.target_triple == "x86_64-apple-darwin" or wezterm.target_triple =
     })
     table.insert(config.launch_menu,
     {
+        label = "Yazi",
+        args = { "yazi" }
+    })
+    table.insert(config.launch_menu,
+    {
+        label = "htop",
+        args = { "htop" }
+    })
+    table.insert(config.launch_menu,
+    {
         label = "Vifm",
         args = { "vifm" }
+    })
+    table.insert(config.launch_menu,
+    {
+        label = "bash", args = {"bash", "-l"}
     })
 end
 
