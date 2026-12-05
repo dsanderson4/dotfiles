@@ -44,6 +44,10 @@ function M.setup(programs)
     hl.bind("CTRL + ALT + N",     hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center notifications"))
     hl.bind("SUPER + comma",      hl.dsp.exec_cmd(noctalia .. "settings-toggle"))
     hl.bind("CTRL + ALT + comma", hl.dsp.exec_cmd(noctalia .. "settings-toggle"))
+    -- Window switcher. "hold" is meant to keep it open while ALT is held;
+    -- pressing Tab again should step through windows.
+    hl.bind("ALT + Tab",          hl.dsp.exec_cmd(noctalia .. "window-switcher hold"))
+    hl.bind("ALT + SHIFT + Tab",  hl.dsp.exec_cmd(noctalia .. "window-switcher hold reverse"))
     -- Session menu (lock / suspend / reboot / shutdown / logout, with mouse).
     hl.bind("SUPER + Escape", hl.dsp.exec_cmd(noctalia .. "panel-toggle session"))
 

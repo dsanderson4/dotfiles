@@ -13,6 +13,7 @@ Bindings live in `.config/hypr/keybinds.lua`.
 | SUPER+C / CTRL+ALT+C | Control center |
 | SUPER+N / CTRL+ALT+N | Notifications (control center) |
 | SUPER+, / CTRL+ALT+, | Noctalia settings |
+| ALT+Tab / ALT+SHIFT+Tab | Window switcher (forward / backward) |
 | SUPER+M / ALT+SHIFT+B | Show/hide the bar |
 | SUPER+SHIFT+S | Lock screen |
 | SHIFT+Print | Region screenshot |

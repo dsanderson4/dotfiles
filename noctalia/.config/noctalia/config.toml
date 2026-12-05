@@ -94,3 +94,9 @@ widget_order = [ "lockscreen-login-box@DVI-D-1", "lockscreen-login-box@HDMI-A-1"
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
+
+[theme]
+builtin = "Tokyo-Night"
+
+[wallpaper]
+enabled = false
