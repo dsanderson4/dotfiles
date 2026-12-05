@@ -31,10 +31,15 @@ machines.
 
 Once exported, the state file just repeats `config.toml`. Leaving it in place is
 harmless, but if you edit `config.toml` by hand, any value still in the state
-file overrides your edit. Run `noctalia-save-config.sh --clear-state` to empty
-the state file after saving (off by default). The settings window writes only
-the settings you change afterwards, so you don't need to clear it again after
-every round of changes.
+file overrides your edit. So *before* hand-editing, run
+`noctalia-save-config.sh --clear-state` (clearing is off by default): it saves
+settings-window changes into `config.toml`, then empties the state file. After
+the edit there's nothing to run, since `config.toml` is already the repo copy.
+Don't run the script after a hand edit: it exports the merged config, so any
+stale state-file value would be written back over the edit.
+
+The settings window writes only the settings you change, so the state file stays
+small between saves.
 
 Don't symlink the state file or directory: Noctalia saves by writing a temp file
 and renaming it, which would replace a symlink, and the directory also holds
