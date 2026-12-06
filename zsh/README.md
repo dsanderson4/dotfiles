@@ -7,6 +7,38 @@ I use Oh My Zsh as a framework for zsh; the ohmy.sh script installs it (with
 The full stock template, with all its commented-out example options, is kept in
 `zshrc-template.txt` for reference (not stowed).
 
+## Prerequisites
+
+Everything except zsh, Oh My Zsh and stow is optional: each `.zsh` file checks
+for the tools it uses and skips or falls back when one is missing.
+
+Arch (`yay -S ...`):
+
+```sh
+yay -S zsh stow eza fzf ripgrep bat fd git-delta zoxide neovim
+yay -S fzf-tab-git    # optional, AUR
+```
+
+macOS: `brew install zsh stow eza fzf ripgrep bat fd git-delta zoxide neovim`.
+Debian/Ubuntu ship fd as `fd-find` (command `fdfind`, which `cdf` handles).
+
+| Tool | Used by | Notes |
+| --- | --- | --- |
+| zsh, Oh My Zsh | `.zshrc` | Install Oh My Zsh with `./ohmy.sh` (needs `curl`, `git`). |
+| stow | install | Links the package into `$HOME`. |
+| A Nerd Font | agnoster theme, `d`/`dl` icons | E.g. `fonts/Lucida Console Nerd Font.ttf`; set it in the terminal. |
+| eza | `15-eza.zsh` | `d`/`dl`; without it `d` is `ls -la`. |
+| fzf (0.48+) | `30-fzf.zsh`, `50-navigate.zsh` | Key bindings, `fg*`, `fkp`, `frg`, `up`, `cdf`, `dn`. |
+| ripgrep (`rg`) | `frg` | |
+| bat | `frg`, `fgs` previews | Falls back to `cat`. |
+| git-delta | `fgh`, `fgt`, `fgs` | Arch package `git-delta`, not `delta`. Falls back to `cat`/`less`. |
+| fd | `cdf` | |
+| zoxide | `z`, `zi`, `cdh` | |
+| neovim | `v`, `vr` (`40-nvim.zsh`) | Uses `neovim/nvim-remote.sh` from this repo. |
+| emacs | `e`, `frg -e` | Calls `emacsclient`; needs a running Emacs server. |
+| fzf-tab-git | Tab completion | Optional (AUR); disables `**<Tab>`. |
+| rofi | `rr`, `rw` | WSL only (`20-wsl.zsh`). |
+
 ## Layout
 
 This directory is a GNU Stow package:
