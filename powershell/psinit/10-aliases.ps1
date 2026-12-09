@@ -13,8 +13,6 @@ Set-Alias hd Format-Hex
 
 Set-Alias find "C:\Program Files\Git\usr\bin\find.exe"
 
-Set-Alias 7z "C:\Program Files\7-Zip\7z.exe"
-
 function New-Directory
 {
     $arg = $args[0]

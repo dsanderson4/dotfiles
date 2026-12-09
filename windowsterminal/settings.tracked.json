@@ -109,6 +109,19 @@
         "name": "Vifm"
       },
       {
+        "commandline": "yazi",
+        "guid": "{0fed84c5-cfea-4418-9ceb-897a15961631}",
+        "hidden": false,
+        "icon": "%USERPROFILE%/dotfiles/windowsterminal/yazi.png",
+        "name": "Yazi"
+      },
+      {
+        "commandline": "pstop",
+        "guid": "{1164ee5c-5ef8-4359-8619-f952dd8d5040}",
+        "hidden": false,
+        "name": "Pstop"
+      },
+      {
         "commandline": "C:\\msys64\\msys2_shell.cmd -defterm -no-start -ucrt64 -shell zsh",
         "guid": "{27c1efb2-07d1-5d94-8e0f-f165ad31db4d}",
         "icon": "C:\\msys64\\msys2.ico",
@@ -165,8 +178,16 @@
       "keys": "ctrl+shift+9"
     },
     {
-      "id": "User.find",
+      "command": "scrollUpPage",
       "keys": "ctrl+shift+f"
+    },
+    {
+      "command": "scrollDownPage",
+      "keys": "ctrl+shift+b"
+    },
+    {
+      "command": "find",
+      "keys": "ctrl+shift+s"
     },
     {
       "id": "Terminal.SwitchToTab0",
@@ -307,12 +328,14 @@
     { "type": "profile", "profile": "Lazygit" },
     { "type": "profile", "profile": "Claude Code" },
     { "type": "profile", "profile": "Neovim" },
-    { "type": "profile", "profile": "Vifm" },
+    { "type": "profile", "profile": "Yazi" },
+    { "type": "profile", "profile": "Pstop" },
     { "type": "profile", "profile": "MSYS2" },
     { "type": "profile", "profile": "PowerShell" },
     { "type": "profile", "profile": "Developer PowerShell for VS 2022" },
     { "type": "profile", "profile": "Developer PowerShell for VS 2019" },
     { "type": "profile", "profile": "Windows PowerShell" },
+    { "type": "profile", "profile": "Vifm" },
     { "type": "profile", "profile": "Arch (SSH to VM)" },
     { "type": "profile", "profile": "Command Prompt" },
     { "type": "profile", "profile": "Azure Cloud Shell" },
