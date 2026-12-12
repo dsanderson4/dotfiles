@@ -70,8 +70,7 @@ everywhere:
   but `**<Tab>` stops working. Skipped if fzf isn't installed.
 - 40-nvim.zsh: `v`/`vr` open files in the already-running Neovim (via
   `neovim/nvim-remote.sh`), like the PowerShell functions; starts Neovim
-  locally if none is running. Also points Lazygit at its Unix config
-  overlay. Skipped if nvim isn't installed.
+  locally if none is running. Skipped if nvim isn't installed.
 - 50-navigate.zsh: Directory navigation, ported from
   `powershell/psinit/50-navigate.ps1`. Both use zoxide for the directory
   history (`z`, `zi`, and `cdh` = `zi`). Also `cdp` (previous

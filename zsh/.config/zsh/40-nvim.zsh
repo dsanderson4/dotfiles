@@ -12,7 +12,3 @@ function vr() { ~/dotfiles/neovim/nvim-remote.sh "$@" }
 # equivalent here yet.
 function v() { vr "$@" }
 
-# Lazygit can't branch on OS in config.yml (whose os.edit is the Windows
-# PowerShell command), so layer the Unix overrides on top of it.
-# LG_CONFIG_FILE takes a comma-separated list; later files win.
-export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml,$HOME/.config/lazygit/config.unix.yml"

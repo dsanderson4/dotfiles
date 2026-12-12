@@ -4,7 +4,7 @@ param(
     [switch]$Detached
 )
 
-# Used as Lazygit's os.edit command (lazygit/.config/lazygit/config.yml).
+# Used as Lazygit's os.edit command (lazygit/.config/lazygit/config.windows.yml).
 #
 # nvim's own "--remote" falls back to executing locally when the server pipe
 # is missing (see :help --remote), which hangs forever here: Lazygit runs

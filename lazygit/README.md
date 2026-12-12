@@ -16,10 +16,10 @@ on Linux, where Lazygit reads `~/.config/lazygit/config.yml`.
 
 ## Editing in Neovim
 
-`config.yml`'s `os.edit` is the Windows command (`edit-in-neovim.ps1`).
-Lazygit can't branch on OS within one file, so Linux/macOS overrides live in
-`config.unix.yml`, layered on top via `LG_CONFIG_FILE` (exported by
-`zsh/.config/zsh/40-nvim.zsh`; later files in that comma-separated list win).
-It points `os.edit` at `neovim/nvim-remote.sh`. Lazygit launched without
-that variable set (e.g. not from zsh) falls back to `config.yml` alone, whose
-PowerShell edit command won't work there.
+`config.yml`'s `os.edit` is the Linux/macOS command (`neovim/nvim-remote.sh`),
+so a stowed config works there with no extra setup, however Lazygit is
+launched. Lazygit can't branch on OS within one file, so the Windows
+override (`edit-in-neovim.ps1`) lives in `config.windows.yml`, layered on top
+via `LG_CONFIG_FILE` (later files in that comma-separated list win).
+`install.ps1` sets that as a persistent user environment variable, so
+restart Windows Terminal after running it.
