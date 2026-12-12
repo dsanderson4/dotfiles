@@ -179,11 +179,11 @@
     },
     {
       "command": "scrollUpPage",
-      "keys": "ctrl+shift+f"
+      "keys": "ctrl+shift+b"
     },
     {
       "command": "scrollDownPage",
-      "keys": "ctrl+shift+b"
+      "keys": "ctrl+shift+f"
     },
     {
       "command": "find",
