@@ -1,9 +1,10 @@
 #!/bin/sh
 # Open files in the already-running Neovim on Linux/macOS: the Unix
-# counterpart of powershell/psinit/03-nvim.ps1 and lazygit/edit-in-neovim.ps1.
-# Used by the zsh "v"/"vr" functions (zsh/.config/zsh/40-nvim.zsh), vifm's
-# "o" mapping (vifm/.vifm/vifmrc), and Lazygit's edit command
-# (lazygit/.config/lazygit/config.yml).
+# counterpart of nvim-remote.ps1, powershell/psinit/03-nvim.ps1 and
+# lazygit/edit-in-neovim.ps1. Used by the zsh "v"/"vr" functions
+# (zsh/.config/zsh/40-nvim.zsh), vifm's "o" mapping (vifm/.vifm/vifmrc),
+# Lazygit's edit command (lazygit/.config/lazygit/config.yml), and Yazi's
+# edit opener (yazi/.config/yazi/yazi.toml).
 #
 # The first Neovim started claims this socket via serverstart() in
 # neovim/.config/nvim/init.lua; the path here must match the one there.

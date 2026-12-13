@@ -1,0 +1,29 @@
+# Zippity (Linux/Mac only): browse archives as folders. Taken from the
+# plugin's examples/keymap.toml; every binding is limited to unix so Windows,
+# which shares this config but has no Zippity helper, keeps Yazi's defaults.
+# Outside archives each action falls back to Yazi's normal behavior.
+[mgr]
+prepend_keymap = [
+	{ on = "l", run = "plugin zippity -- enter", desc = "Enter folder or archive; preview member", for = "unix" },
+	{ on = "L", run = "plugin zippity -- auto-preview", desc = "Toggle archive previews; forward outside archives", for = "unix" },
+	{ on = "<Right>", run = "plugin zippity -- enter", desc = "Enter folder or archive; preview member", for = "unix" },
+	{ on = "h", run = "plugin zippity -- leave", desc = "Leave folder or nested archive", for = "unix" },
+	{ on = "<Left>", run = "plugin zippity -- leave", desc = "Leave folder or nested archive", for = "unix" },
+	{ on = "<A-a>", run = "plugin zippity -- menu", desc = "Archive actions", for = "unix" },
+	{ on = "<A-f>", run = "plugin zippity -- search", desc = "Search archive member paths", for = "unix" },
+	{ on = "<A-t>", run = "plugin zippity -- check", desc = "Verify archive integrity", for = "unix" },
+	{ on = "<A-e>", run = "plugin zippity -- edit", desc = "Begin archive edit session", for = "unix" },
+	{ on = "<A-s>", run = "plugin zippity -- save", desc = "Save archive changes", for = "unix" },
+	{ on = "<A-d>", run = "plugin zippity -- discard", desc = "Discard archive changes", for = "unix" },
+	{ on = "<A-n>", run = "plugin zippity -- create", desc = "Create archive from selection", for = "unix" },
+	{ on = "<A-z>", run = "plugin zippity -- quick", desc = "Quick compress with the last settings", for = "unix" },
+	{ on = "<A-x>", run = "plugin zippity -- extract", desc = "Extract whole archives beside them", for = "unix" },
+	{ on = "<A-p>", run = "plugin zippity -- preview", desc = "Preview archive member", for = "unix" },
+	{ on = "<A-u>", run = "plugin zippity -- unlock", desc = "Set archive password", for = "unix" },
+	{ on = "<A-l>", run = "plugin zippity -- lock", desc = "Forget password and remove member cache", for = "unix" },
+	{ on = "p", run = "plugin zippity -- paste", desc = "Paste files or extract archive members", for = "unix" },
+	{ on = "P", run = "plugin zippity -- paste-force", desc = "Paste or extract with overwrite", for = "unix" },
+	{ on = "x", run = "plugin zippity -- cut", desc = "Cut outside archives", for = "unix" },
+	{ on = "q", run = "plugin zippity -- quit", desc = "Clean member caches and quit", for = "unix" },
+	{ on = "Q", run = "plugin zippity -- quit-no-cwd", desc = "Clean member caches and quit without changing directory", for = "unix" },
+]

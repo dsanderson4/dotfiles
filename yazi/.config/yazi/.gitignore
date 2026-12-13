@@ -1,0 +1,2 @@
+# Plugins are restored from package.toml with `ya pkg install`.
+plugins/

@@ -1,2 +1,34 @@
 [mgr]
 show_hidden = true
+
+[opener]
+# Replaces Yazi's default "edit" opener (used for text/*, JSON, JS, empty
+# files, ...): open files in the already-running Neovim via the same scripts
+# the shell "v"/"vr" commands and Lazygit use, falling back to Neovim in
+# Yazi's own terminal when none is running (hence block = true).
+edit = [
+	{ run = '~/dotfiles/neovim/nvim-remote.sh %s', desc = "Neovim (remote)", block = true, for = "unix" },
+	{ run = 'powershell -NoProfile -File "%USERPROFILE%\dotfiles\neovim\nvim-remote.ps1" %s', desc = "Neovim (remote)", block = true, for = "windows" },
+]
+# Windows only: mount the zip under ~\ZipMount (powershell/psinit/16-zipmount.ps1)
+# and cd into it, via the same script vifm uses. Linux/Mac use Zippity
+# instead (see [plugin] below and keymap.toml), so this opener is empty there
+# and the rule below falls through to "extract".
+zipmount = [
+	{ run = 'powershell -NoProfile -ExecutionPolicy Bypass -File "%USERPROFILE%\dotfiles\vifm\.vifm\scripts\zip-mount.ps1" -Yazi %s', desc = 'Mount under ~\ZipMount', for = "windows" },
+]
+
+[open]
+prepend_rules = [
+	{ url = "*.zip", use = [ "zipmount", "extract" ] },
+]
+
+# Zippity (Linux/Mac only): the fetcher and previewer only match zippity://
+# URLs, which exist only inside archives entered with the unix-only keys.
+[plugin]
+prepend_fetchers = [
+	{ url = "zippity://*", run = "zippity", prio = "high", group = "mime" },
+]
+prepend_previewers = [
+	{ mime = "zippity/member", run = "zippity" },
+]

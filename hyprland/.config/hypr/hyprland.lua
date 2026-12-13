@@ -74,6 +74,19 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- Put ~/bin on PATH for everything Hyprland launches. zsh adds it too
+-- (zsh/.config/zsh/00-init.zsh), but programs started without a shell, such
+-- as WezTerm launch-menu entries, would otherwise miss it. Yazi's Zippity
+-- plugin needs this to find its helper and 7zz (see yazi/README.md).
+-- Guarded because every config reload re-runs this against the current PATH.
+do
+    local bin = os.getenv("HOME") .. "/bin"
+    local path = os.getenv("PATH") or "/usr/local/bin:/usr/bin"
+    if not (":" .. path .. ":"):find(":" .. bin .. ":", 1, true) then
+        hl.env("PATH", bin .. ":" .. path)
+    end
+end
+
 
 -----------------------
 ----- PERMISSIONS -----

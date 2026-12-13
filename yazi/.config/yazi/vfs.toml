@@ -1,0 +1,5 @@
+# Zippity (Linux/Mac only): registers the zippity:// archive filesystem.
+# Only reached through the unix-only keybindings in keymap.toml.
+[zippity.archive]
+kind = "mount"
+run = "zippity"
