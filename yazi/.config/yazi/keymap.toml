@@ -1,9 +1,26 @@
 # Zippity (Linux/Mac only): browse archives as folders. Taken from the
-# plugin's examples/keymap.toml; every binding is limited to unix so Windows,
-# which shares this config but has no Zippity helper, keeps Yazi's defaults.
-# Outside archives each action falls back to Yazi's normal behavior.
+# plugin's examples/keymap.toml; every binding is limited to unix because
+# Windows, which shares this config, has no Zippity helper. Outside archives
+# each action falls back to Yazi's normal behavior.
+#
+# Yazi drops a default binding when any prepended entry uses the same key,
+# even an entry whose `for` excludes the current OS. So every unix entry below
+# that overrides a default key needs a `for = "windows"` twin that restores
+# Yazi's default action (copied from Yazi 26.9.1's keymap-default.toml).
+# The Alt keys have no [mgr] defaults, so they need no twin.
 [mgr]
 prepend_keymap = [
+	{ on = "l", run = "enter", desc = "Enter the child directory", for = "windows" },
+	{ on = "L", run = "forward", desc = "Forward to next directory", for = "windows" },
+	{ on = "<Right>", run = "enter", desc = "Enter the child directory", for = "windows" },
+	{ on = "h", run = "leave", desc = "Back to the parent directory", for = "windows" },
+	{ on = "<Left>", run = "leave", desc = "Back to the parent directory", for = "windows" },
+	{ on = "p", run = "paste", desc = "Paste yanked files", for = "windows" },
+	{ on = "P", run = "paste --force", desc = "Paste yanked files (overwrite if the destination exists)", for = "windows" },
+	{ on = "x", run = "yank --cut", desc = "Yank selected files (cut)", for = "windows" },
+	{ on = "q", run = "quit", desc = "Quit the process", for = "windows" },
+	{ on = "Q", run = "quit --no-cwd-file", desc = "Quit without outputting cwd-file", for = "windows" },
+
 	{ on = "l", run = "plugin zippity -- enter", desc = "Enter folder or archive; preview member", for = "unix" },
 	{ on = "L", run = "plugin zippity -- auto-preview", desc = "Toggle archive previews; forward outside archives", for = "unix" },
 	{ on = "<Right>", run = "plugin zippity -- enter", desc = "Enter folder or archive; preview member", for = "unix" },

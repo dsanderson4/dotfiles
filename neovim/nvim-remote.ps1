@@ -18,10 +18,12 @@ if ($args.Count -eq 0 -or -not (Test-Path $pipe)) {
 
 # The server's cwd may differ from ours, so send absolute paths.
 # (Path.Combine keeps an already-rooted second argument as is.)
+# @() keeps $paths an array: with a single file, foreach yields a bare string,
+# and splatting a string (@paths) passes each character as its own argument.
 $cwd = (Get-Location).ProviderPath
-$paths = foreach ($f in $args) {
+$paths = @(foreach ($f in $args) {
     [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($cwd, $f))
-}
+})
 
 & nvim --server $pipe --remote @paths
 # Switch Windows Terminal to the Neovim tab, like the "v" alias in

@@ -27,9 +27,12 @@ Same idea as Vifm's zip handling: enter a zip and browse it like a folder.
 [Zippity](https://github.com/hawkff/zippity) browses archives (zip, 7z, RAR,
 tar, ISO, ...) as folders inside Yazi, with no mounting. It can also create
 and edit archives. `keymap.toml`, `vfs.toml` and the `[plugin]` section of
-`yazi.toml` come from its `examples/`. Every keybinding is `for = "unix"`, so
-Windows, which reads the same config directory, keeps Yazi's defaults.
-Outside archives the bindings fall back to Yazi's normal actions. `l`/`→`
+`yazi.toml` come from its `examples/`. Every Zippity keybinding is
+`for = "unix"`. Yazi still drops its default for any key that a prepended
+entry uses, whatever that entry's `for` says. So `keymap.toml` also has
+`for = "windows"` entries that restore the defaults for those keys (`h`, `l`,
+`q`, `p`, `x`, ...). Copy those from Yazi's `keymap-default.toml` if a Yazi
+upgrade changes them. Outside archives the bindings fall back to Yazi's normal actions. `l`/`→`
 enters an archive, `h`/`←` leaves it, and `Alt-a` opens the archive action
 menu.
 
