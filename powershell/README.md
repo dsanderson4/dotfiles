@@ -31,7 +31,7 @@ Install-Module PSFzf, Terminal-Icons, posh-git -Scope CurrentUser
 | eza | `d`, `dl` (`07-eza.ps1`) | |
 | less | `dl` | |
 | zoxide | `z`, `zi`, `cdh` (`50-navigate.ps1`) | |
-| Git for Windows | `find` alias, `fgs`, posh-git | `find` points at Git's `find.exe`. |
+| Git for Windows | `find` alias, `fgs`, posh-git, `ghc` (`15-git.ps1`) | `find` points at Git's `find.exe`. |
 | 7-Zip | `7z` alias | |
 | Emacs, Neovim | `e`, `emacs`, `frg -e`, `v`/`vr` | `v` also expects the Neovim tab layout from `14-wt-layout.ps1`. |
 | rclone, WinFsp | `16-zipmount.ps1` | Optional: `choco install rclone winfsp`. |
