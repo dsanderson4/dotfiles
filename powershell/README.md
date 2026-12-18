@@ -35,6 +35,8 @@ Install-Module PSFzf, Terminal-Icons, posh-git -Scope CurrentUser
 | 7-Zip | `7z` alias | |
 | Emacs, Neovim | `e`, `emacs`, `frg -e`, `v`/`vr` | `v` also expects the Neovim tab layout from `14-wt-layout.ps1`. |
 | rclone, WinFsp | `16-zipmount.ps1` | Optional: `choco install rclone winfsp`. |
+| mdserve | `mds` (`18-markdown.ps1`) | Optional; the mostofa-re version, on PATH (e.g. `~/bin`). |
+| pandoc | `mdh` (`18-markdown.ps1`) | Optional: `winget install JohnMacFarlane.Pandoc`. |
 | Chocolatey | `11-chocolatey.ps1` | Optional; loaded only if installed. |
 
 ## Install
