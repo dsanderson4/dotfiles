@@ -16,10 +16,12 @@ Arch (`yay -S ...`):
 
 ```sh
 yay -S zsh stow eza fzf ripgrep bat fd git-delta zoxide neovim
+yay -S jq pandoc mdserve wl-clipboard    # ccr, mdh, mds, ghc
 yay -S fzf-tab-git    # optional, AUR
 ```
 
-macOS: `brew install zsh stow eza fzf ripgrep bat fd git-delta zoxide neovim`.
+macOS: `brew install zsh stow eza fzf ripgrep bat fd git-delta zoxide neovim`,
+plus `brew install jq pandoc mdserve` for `ccr`, `mdh` and `mds`.
 Debian/Ubuntu ship fd as `fd-find` (command `fdfind`, which `cdf` handles).
 
 | Tool | Used by | Notes |
@@ -34,6 +36,11 @@ Debian/Ubuntu ship fd as `fd-find` (command `fdfind`, which `cdf` handles).
 | git-delta | `fgh`, `fgt`, `fgs` | Arch package `git-delta`, not `delta`. Falls back to `cat`/`less`. |
 | fd | `cdf` | |
 | zoxide | `z`, `zi`, `cdh` | |
+| git | `ghc` (`15-git.zsh`) | |
+| wl-clipboard / xclip | `ghc` with no URL | Reads the URL from the clipboard (`pbpaste` on macOS). |
+| claude, jq | `ccr` (`17-claude.zsh`) | Also needs fzf. |
+| mdserve | `mds`, `mdk`, `mdc` (`18-markdown.zsh`) | jfernandez/mdserve (Arch and Homebrew `mdserve`), not the Windows one. |
+| pandoc | `mdh` | |
 | neovim | `v`, `vr` (`40-nvim.zsh`) | Uses `neovim/nvim-remote.sh` from this repo. |
 | emacs | `e`, `frg -e` | Calls `emacsclient`; needs a running Emacs server. |
 | fzf-tab-git | Tab completion | Optional (AUR); disables `**<Tab>`. |
@@ -59,6 +66,21 @@ everywhere:
   counterpart of PowerShell's `dp`). zsh expands wildcards itself, so the
   PowerShell `Expand-EzaArgs` workaround isn't needed. Uses the PowerShell eza theme (`powershell/psinit/theme.yml`) via
   `EZA_CONFIG_DIR`. Without eza, `d` falls back to `ls -la`.
+- 15-git.zsh: `ghc [URL]` clones a GitHub HTTPS URL into
+  `~/github/<user>/<repo>`, taking the URL from the clipboard if omitted.
+  Ported from `powershell/psinit/15-git.ps1`.
+- 17-claude.zsh: `ccr` fuzzy-picks a past Claude Code session for the
+  current directory by title (with git branch and date) and resumes it.
+  Ported from `powershell/psinit/17-claude.ps1`. Skipped if claude isn't
+  installed.
+- 18-markdown.zsh: `mds [DIR]` runs mdserve on DIR in the background and
+  opens the browser (http://127.0.0.1:3000/), `mdk` stops it, `mdc` reports
+  whether it's running, and `mdh [-o] NAME[.md]` converts NAME.md to
+  NAME.html with pandoc (`-o` opens it). Ported from
+  `powershell/psinit/18-markdown.ps1`, but Arch's mdserve is jfernandez's,
+  not the mostofa-re one used on Windows, so the port and flags differ. The
+  server is tracked by a pid file in `$XDG_RUNTIME_DIR`, so `mdk`/`mdc` work
+  from any shell; its output goes to `mdserve-$UID.log` there.
 - 20-wsl.zsh: WSL only; sets `DISPLAY` differently for WSL 1 and WSL 2.
 - 30-fzf.zsh: fzf, ported from `powershell/psinit/06-fzf.ps1`. Key bindings
   (Ctrl-T/Ctrl-R/Alt-C) and `**` completion, plus `fgb`/`fgh`/`fgt` (pick git
