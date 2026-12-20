@@ -116,6 +116,13 @@
         "name": "Yazi"
       },
       {
+        "commandline": "sqlit",
+        "guid": "{ba40e8d5-0881-47c4-8682-e72e922c99b3}",
+        "hidden": false,
+        "icon": "%USERPROFILE%/dotfiles/windowsterminal/sqlit.png",
+        "name": "Sqlit"
+      },
+      {
         "commandline": "pstop",
         "guid": "{1164ee5c-5ef8-4359-8619-f952dd8d5040}",
         "hidden": false,
@@ -329,6 +336,7 @@
     { "type": "profile", "profile": "Claude Code" },
     { "type": "profile", "profile": "Neovim" },
     { "type": "profile", "profile": "Yazi" },
+    { "type": "profile", "profile": "Sqlit" },
     { "type": "profile", "profile": "Pstop" },
     { "type": "profile", "profile": "MSYS2" },
     { "type": "profile", "profile": "PowerShell" },

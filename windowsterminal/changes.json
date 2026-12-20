@@ -54,6 +54,11 @@
         "managed": true
     },
     {
+        "name": "Sqlit",
+        "getCommand": "sqlit",
+        "managed": true
+    },
+    {
         "name": "Pstop",
         "getCommand": "pstop",
         "managed": true
