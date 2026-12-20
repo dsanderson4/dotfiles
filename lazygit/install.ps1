@@ -1,5 +1,5 @@
 New-Item -ItemType Directory -Path ~/AppData/Local/lazygit -Force | Out-Null
-New-Item -ItemType SymbolicLink -Path ~/AppData/Local/lazygit/config.yml -Target ~/dotfiles/lazygit/.config/lazygit/config.yml
+New-Item -ItemType SymbolicLink -Path ~/AppData/Local/lazygit/config.yml -Target "$HOME\dotfiles\lazygit\.config\lazygit\config.yml"
 
 # Layer the Windows overrides (os.edit) over the shared config.yml. Set as a
 # persistent user variable rather than in the PowerShell profile so Lazygit

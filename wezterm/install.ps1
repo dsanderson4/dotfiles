@@ -1,1 +1,1 @@
-sudo New-item -ItemType SymbolicLink -Path ~/.config/wezterm -Target ~/dotfiles/wezterm/.config/wezterm
+sudo New-item -ItemType SymbolicLink -Path ~/.config/wezterm -Target "$HOME\dotfiles\wezterm\.config\wezterm"

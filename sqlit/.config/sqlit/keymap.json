@@ -1,0 +1,11 @@
+{
+  "keymap": {
+    "action_keys": {
+      "results": {
+        "results_page_up": ["ctrl+u", "ctrl+b"],
+        "results_page_down": ["ctrl+d", "ctrl+f"]
+      }
+    },
+    "leader_commands": {}
+  }
+}

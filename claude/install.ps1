@@ -10,7 +10,7 @@ if ($item -and -not $item.LinkType) {
     Write-Host "Backed up existing settings.json to settings.json.bak"
 }
 
-sudo New-Item -ItemType SymbolicLink -Path $settings -Target ~/dotfiles/claude/.claude/settings.json
+sudo New-Item -ItemType SymbolicLink -Path $settings -Target "$HOME\dotfiles\claude\.claude\settings.json"
 
 # Put the original back if the link wasn't created (e.g. UAC declined).
 if (-not (Get-Item $settings -ErrorAction SilentlyContinue).LinkType -and (Test-Path "$settings.bak")) {

@@ -1,1 +1,1 @@
-sudo New-item -ItemType SymbolicLink -Path ~/.emacs.d -Target ~/dotfiles/emacs/.emacs.d
+sudo New-item -ItemType SymbolicLink -Path ~/.emacs.d -Target "$HOME\dotfiles\emacs\.emacs.d"

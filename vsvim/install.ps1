@@ -1,1 +1,1 @@
-sudo New-item -ItemType SymbolicLink -Path ~/.vsvimrc -Target ~/dotfiles/vsvim/.vsvimrc
+sudo New-item -ItemType SymbolicLink -Path ~/.vsvimrc -Target "$HOME\dotfiles\vsvim\.vsvimrc"
