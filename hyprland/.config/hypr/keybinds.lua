@@ -8,7 +8,12 @@ local M = {}
 function M.setup(programs)
     local terminal = programs.terminal
     local rofi     = "rofi -config ~/.config/rofi/rofidmenu.rasi"
-    local noctalia = "noctalia msg "
+    local shell    = programs.shell -- command table from shells.lua
+
+    -- Bind a key to a shell command, skipping ones this shell doesn't have.
+    local function bindShell(key, command)
+        if command then hl.bind(key, hl.dsp.exec_cmd(command)) end
+    end
 
     local dirs = {
         h = "left", j = "down", k = "up", l = "right",
@@ -26,30 +31,34 @@ function M.setup(programs)
     hl.bind("CTRL + ALT + R",    hl.dsp.exec_cmd(rofi .. " -show run"))
     hl.bind("CTRL + ALT + W",    hl.dsp.exec_cmd(rofi .. " -show window"))
 
-    hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(noctalia .. "session lock"))  -- i3: i3lock
+    bindShell("SUPER + SHIFT + S", shell.lock)  -- i3: i3lock
     hl.bind("Print",             hl.dsp.exec_cmd("grim"))                 -- i3: scrot
-    hl.bind("SHIFT + Print",     hl.dsp.exec_cmd(noctalia .. "screenshot-region"))
+    bindShell("SHIFT + Print", shell.screenshot_region)
 
-    --------------
-    -- Noctalia --
-    --------------
-    -- Noctalia's launcher sits alongside rofi (rofi drun is still CTRL+ALT+A).
+    -------------------
+    -- Desktop shell --
+    -------------------
+    -- The shell's launcher sits alongside rofi (rofi drun is still CTRL+ALT+A).
     -- CTRL+ALT variants mirror the SUPER ones.
-    hl.bind("SUPER + A",          hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher"))
-    hl.bind("CTRL + Escape",      hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher"))
-    hl.bind("SUPER + period",     hl.dsp.exec_cmd(noctalia .. "panel-toggle launcher /emo"))
-    hl.bind("SUPER + C",          hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center"))
-    hl.bind("CTRL + ALT + C",     hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center"))
-    hl.bind("SUPER + N",          hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center notifications"))
-    hl.bind("CTRL + ALT + N",     hl.dsp.exec_cmd(noctalia .. "panel-toggle control-center notifications"))
-    hl.bind("SUPER + comma",      hl.dsp.exec_cmd(noctalia .. "settings-toggle"))
-    hl.bind("CTRL + ALT + comma", hl.dsp.exec_cmd(noctalia .. "settings-toggle"))
-    -- Window switcher. "hold" is meant to keep it open while ALT is held;
-    -- pressing Tab again should step through windows.
-    hl.bind("ALT + Tab",          hl.dsp.exec_cmd(noctalia .. "window-switcher hold"))
-    hl.bind("ALT + SHIFT + Tab",  hl.dsp.exec_cmd(noctalia .. "window-switcher hold reverse"))
+    bindShell("SUPER + A",          shell.launcher)
+    bindShell("CTRL + Escape",      shell.launcher)
+    bindShell("SUPER + period",     shell.emoji)
+    bindShell("SUPER + C",          shell.control_center)
+    bindShell("CTRL + ALT + C",     shell.control_center)
+    bindShell("SUPER + N",          shell.notifications)
+    bindShell("CTRL + ALT + N",     shell.notifications)
+    bindShell("SUPER + comma",      shell.settings)
+    bindShell("CTRL + ALT + comma", shell.settings)
+    -- Window switcher, or Hyprland's own cycling if the shell has none.
+    if shell.switcher then
+        bindShell("ALT + Tab",         shell.switcher)
+        bindShell("ALT + SHIFT + Tab", shell.switcher_reverse)
+    else
+        hl.bind("ALT + Tab",         hl.dsp.window.cycle_next())
+        hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }))
+    end
     -- Session menu (lock / suspend / reboot / shutdown / logout, with mouse).
-    hl.bind("SUPER + Escape", hl.dsp.exec_cmd(noctalia .. "panel-toggle session"))
+    bindShell("SUPER + Escape", shell.session_menu)
 
     -------------------
     -- Window basics --
@@ -75,7 +84,7 @@ function M.setup(programs)
     end)
 
     -- i3 "focus parent" (SUPER+A) has no Hyprland equivalent; SUPER+A opens
-    -- the Noctalia launcher instead.
+    -- the shell's launcher instead.
 
     -----------------
     -- Focus / move --
@@ -133,9 +142,9 @@ function M.setup(programs)
     -----------------
     -- Bar / session --
     -----------------
-    -- i3 "bar mode toggle" / "bar hidden_state toggle" -> show/hide Noctalia's bar.
-    hl.bind("ALT + SHIFT + B", hl.dsp.exec_cmd(noctalia .. "bar-toggle"))
-    hl.bind("SUPER + M",       hl.dsp.exec_cmd(noctalia .. "bar-toggle"))
+    -- i3 "bar mode toggle" / "bar hidden_state toggle" -> show/hide the shell's bar.
+    bindShell("ALT + SHIFT + B", shell.bar_toggle)
+    bindShell("SUPER + M",       shell.bar_toggle)
 
     -- i3 reload / restart -> Hyprland has no in-place restart; both reload.
     hl.bind("ALT + SHIFT + C", hl.dsp.reload_config())
@@ -146,31 +155,31 @@ function M.setup(programs)
 
     -- Power submap: SUPER+SHIFT+Escape (or CTRL+ALT+S), then one key. Two keystrokes so a stray
     -- chord can't reboot the machine. SUPER+Escape is the mouse-driven version.
-    -- Entering it pops a Noctalia notification as a key hint, since Hyprland
+    -- Entering it pops a notification as a key hint, since Hyprland
     -- itself gives no sign that a submap is active.
     local function leavePower()
         hl.dispatch(hl.dsp.submap("reset"))
-        hl.dispatch(hl.dsp.exec_cmd(noctalia .. "notification-clear-active"))
+        hl.dispatch(hl.dsp.exec_cmd(shell.notify_clear))
     end
     local function enterPower()
         hl.dispatch(hl.dsp.submap("power"))
-        hl.dispatch(hl.dsp.exec_cmd(noctalia .. "notification-show Power "
+        hl.dispatch(hl.dsp.exec_cmd(shell.notify .. " Power "
             .. "'L lock · S sleep · R reboot · P shut down · E log out · Esc cancel'"))
     end
     hl.bind("SUPER + SHIFT + Escape", enterPower)
     hl.bind("CTRL + ALT + S",         enterPower)
     hl.define_submap("power", function()
         local actions = {
-            l = "lock",
-            s = "lock-and-suspend", -- sleep: lock first so resume lands on the lock screen
-            r = "reboot",
-            p = "shutdown",         -- p = power off
-            e = "logout",
+            l = shell.lock,
+            s = shell.suspend,  -- sleep: lock first so resume lands on the lock screen
+            r = shell.reboot,
+            p = shell.shutdown, -- p = power off
+            e = shell.logout,
         }
-        for key, action in pairs(actions) do
+        for key, command in pairs(actions) do
             hl.bind(key, function()
                 leavePower()
-                hl.dispatch(hl.dsp.exec_cmd(noctalia .. "session " .. action))
+                hl.dispatch(hl.dsp.exec_cmd(command))
             end)
         end
         hl.bind("Return",                 leavePower)

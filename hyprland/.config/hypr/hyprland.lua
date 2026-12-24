@@ -37,6 +37,10 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "wezterm"
 
+-- Desktop shell, used for both autostart and keybinds: "dux" or "noctalia"
+-- (see shells.lua). After changing it, log out and back in.
+local shell = require("shells")["dux"]
+
 
 -------------------
 ---- AUTOSTART ----
@@ -53,15 +57,14 @@ local terminal = "wezterm"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
--- Noctalia is the whole shell layer: bar, launcher, notifications, tray,
--- network/bluetooth widgets, polkit agent, OSDs, lock screen and session
+-- The desktop shell is the whole shell layer: bar, launcher, notifications,
+-- tray, network/bluetooth widgets, polkit agent, OSDs, lock screen and session
 -- menu. It replaces what used to be started here individually:
---   waybar          -> Noctalia bar
---   nm-applet       -> Noctalia network widget / control center
---   hyprpolkitagent -> Noctalia's built-in polkit agent (two agents conflict)
--- Its config lives in ~/.config/noctalia/ (TOML, hot-reloaded).
+--   waybar          -> the shell's bar
+--   nm-applet       -> the shell's network widget / control center
+--   hyprpolkitagent -> the shell's built-in polkit agent (two agents conflict)
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("noctalia --daemon")
+    hl.exec_cmd(shell.start)
 end)
 
 
@@ -296,7 +299,7 @@ hl.device({
 ---------------------
 
 -- i3-compatible bindings live in keybinds.lua (see that file for the mapping).
-require("keybinds").setup({ terminal = terminal })
+require("keybinds").setup({ terminal = terminal, shell = shell })
 
 
 --------------------------------
