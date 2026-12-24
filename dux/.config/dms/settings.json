@@ -15,7 +15,17 @@
       "showOnLastDisplay": true,
       "leftWidgets": [
         "launcherButton",
-        "workspaceSwitcher",
+        {
+          "id": "workspaceSwitcher",
+          "enabled": true,
+          "showWorkspaceIndex": true,
+          "workspaceIndicatorStyle": "pills",
+          "workspaceIndicatorCompact": false,
+          "showWorkspaceName": false,
+          "showWorkspaceApps": true,
+          "workspaceIndicatorRoundness": -1,
+          "showEmptyWorkspaces": false
+        },
         "focusedWindow"
       ],
       "centerWidgets": [
@@ -129,6 +139,13 @@
       "trigger": "?"
     }
   },
-  "currentThemeName": "dynamic",
-  "currentThemeCategory": "dynamic"
+  "currentThemeName": "custom",
+  "currentThemeCategory": "registry",
+  "acLockTimeout": 600,
+  "acMonitorTimeout": 900,
+  "acSuspendTimeout": 3600,
+  "acPostLockMonitorTimeout": 60,
+  "lockBeforeSuspend": true,
+  "customThemeFile": "/home/dave/.config/dms/themes/tokyoNightNightMoon/theme.json",
+  "runUserMatugenTemplates": false
 }

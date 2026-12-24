@@ -51,7 +51,8 @@ return {
         reboot            = "systemctl reboot",
         shutdown          = "systemctl poweroff",
         logout            = "hyprshutdown",
-        notify            = "dms notify --transient --app-name Hyprland", -- + title, body
+        -- Stays up until notify_clear (--expire-time 0 = never expires).
+        notify            = "dms notify --transient --expire-time 0 --app-name Hyprland", -- + title, body
         notify_clear      = dux .. "notifications dismissAllPopups",
     },
 }
