@@ -13,6 +13,7 @@ where possible:
 | Hyprland                      |         | X     |     |     |        |
 | Waybar                        |         | X     |     |     |        |
 | Noctalia                      |         | X     |     |     |        |
+| Dux Shell                     |         | X     |     |     |        |
 | Rofi                          |         | X     |     |     |        |
 | Kitty Terminal                |         | X     | X   | X   |        |
 | Lazygit                       | X       | X     | X   | X   | X      |
@@ -28,7 +29,7 @@ The fonts directory contains support files.
 
 For platforms other than Windows, GNU Stow (package name "stow") can be used to
 create the necessary symbolic links for emacs, vim, neovim, kitty, lazygit, i3,
-hyprland, waybar, noctalia, rofi, yazi, sqlit, and claude (see `lazygit/README.md` for a Mac-specific caveat and
+hyprland, waybar, noctalia, dux, rofi, yazi, sqlit, and claude (see `lazygit/README.md` for a Mac-specific caveat and
 `claude/README.md` before stowing claude). In Windows, run the
 "install.ps1" script in each tool's directory (emacs, vim, neovim, vifm, vsvim,
 wezterm, powershell, vscode, lazygit, yazi, sqlit, claude). These scripts assume that this repository
