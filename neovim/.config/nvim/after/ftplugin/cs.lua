@@ -1,23 +1,20 @@
+-- ftplugins can be sourced more than once per buffer (e.g. when the filetype
+-- is re-set), which would register duplicate which-key groups.
+if vim.b.did_cs_snippet_maps then
+  return
+end
+vim.b.did_cs_snippet_maps = true
+
 local utils = require("utils")
 local wk = require("which-key")
 
-wk.register({
-  s = {
-    name = "Snippet",
-  },
-  sf = {
-      name = "File"
-  },
-  sm = {
-      name = "Method"
-  },
-  sc = {
-      name = "Class"
-  },
-  sb = {
-      name = "Belgrade"
-  }
-}, { prefix = "<leader>", buffer = 0 })
+wk.add({
+  { "<leader>s", group = "Snippet", buffer = 0 },
+  { "<leader>sf", group = "File", buffer = 0 },
+  { "<leader>sm", group = "Method", buffer = 0 },
+  { "<leader>sc", group = "Class", buffer = 0 },
+  { "<leader>sb", group = "Belgrade", buffer = 0 },
+})
 
 utils.map_snippet("<leader>se", "Exception", "Exception")
 utils.map_snippet("<leader>sp", "Property Header", "Property Header")

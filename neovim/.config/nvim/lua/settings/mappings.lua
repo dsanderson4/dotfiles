@@ -42,26 +42,14 @@ vim.keymap.set("n", "<leader>jc", "<cmd>HopChar1<CR>", { silent = true, desc = "
 vim.keymap.set("n", "<leader>jC", "<cmd>HopChar2<CR>", { silent = true, desc = "Bigram" })
 vim.keymap.set("n", "<leader>jp", "<cmd>HopPattern<CR>", { silent = true, desc = "Pattern" })
 
-vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { silent = true, desc = "Toggle File Tree"})
-vim.keymap.set("n", "<leader>o", "<cmd>NvimTreeFocus<CR>", { silent = true, desc = "Focus File Tree"})
-
-vim.keymap.set("n", "<leader>lG", function() require("telescope.builtin").lsp_workspace_symbols() end,
-    { silent = true, desc = "Workspace symbols" })
-vim.keymap.set("n", "<leader>lR", function() require("telescope.builtin").lsp_references() end,
-    { silent = true, desc = "References" })
-vim.keymap.set("n", "<leader>lD", function() require("telescope.builtin").diagnostics() end,
-    { silent = true, desc = "Diagnostics" })
+vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { silent = true, desc = "Toggle File Tree"})
+vim.keymap.set("n", "<leader>o", "<cmd>Neotree focus<CR>", { silent = true, desc = "Focus File Tree"})
 
 vim.keymap.set("n", "<leader>gv", "<cmd>vertical Git<CR>", { silent = true, desc = "Vertical menu" })
 vim.keymap.set("n", "<leader>gm", "<cmd>Git<CR>", { silent = true, desc = "Menu" })
 vim.keymap.set("n", "<leader>gc", "<cmd>Git commit<CR>", { silent = true, desc = "Menu" })
 vim.keymap.set("n", "<leader>gn", "<Plug>(GitGutterNextHunk)", { remap = true, desc = "Next hunk" })
 vim.keymap.set("n", "<leader>gp", "<Plug>(GitGutterPrevHunk)", { remap = true, desc = "Previous hunk" })
-vim.keymap.set("n", "<leader>gn", "<Plug>(GitGutterNextHunk)", { desc = "Next hunk" })
-vim.keymap.set("n", "<leader>gp", "<Plug>(GitGutterPrevHunk)", { desc = "Previous hunk" })
-
-vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { silent = true, desc = "Toggle File Tree"})
-vim.keymap.set("n", "<leader>o", "<cmd>NvimTreeFocus<CR>", { silent = true, desc = "Focus File Tree"})
 
 vim.keymap.set("n", "<C-w>p", function()
     local winid = require("winpick").select()

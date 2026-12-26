@@ -9,7 +9,7 @@ local plugins = {
 if not vim.g.vscode then
   vim.list_extend(plugins, {
     require 'plugins/which-key',
-    require 'plugins/tree',
+    require 'plugins/neo-tree',
     require 'plugins/telescope',
     require 'plugins/lspconfig',
     require 'plugins/roslyn',
