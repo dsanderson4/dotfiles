@@ -52,7 +52,14 @@ vim.keymap.set("n", "<leader>gn", "<Plug>(GitGutterNextHunk)", { remap = true, d
 vim.keymap.set("n", "<leader>gp", "<Plug>(GitGutterPrevHunk)", { remap = true, desc = "Previous hunk" })
 
 vim.keymap.set("n", "<C-w>p", function()
-    local winid = require("winpick").select()
+    local winid = require("window-picker").pick_window({
+        filter_rules = {
+            include_current_win = true,
+            -- Include neo-tree and terminals, which are excluded by default.
+            -- The lists must be spelled out; "bo = {}" would keep the defaults.
+            bo = { filetype = {}, buftype = {} },
+        },
+    })
     if winid then
         vim.api.nvim_set_current_win(winid)
     end

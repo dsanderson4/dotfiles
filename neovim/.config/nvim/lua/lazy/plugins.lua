@@ -14,7 +14,7 @@ if not vim.g.vscode then
     require 'plugins/lspconfig',
     require 'plugins/roslyn',
     -- require 'plugins/easy-dotnet',
-    require 'plugins/winpick',
+    require 'plugins/window-picker',
     require 'plugins/bufexplorer',
     require 'plugins/completion',
     require 'plugins/onedarkpro',
