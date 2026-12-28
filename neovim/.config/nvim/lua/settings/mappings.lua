@@ -44,6 +44,22 @@ vim.keymap.set("n", "<leader>jp", "<cmd>HopPattern<CR>", { silent = true, desc =
 
 vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { silent = true, desc = "Toggle File Tree"})
 vim.keymap.set("n", "<leader>o", "<cmd>Neotree focus<CR>", { silent = true, desc = "Focus File Tree"})
+-- Prompts rather than using ":Neotree dir=", which splits paths on spaces.
+vim.keymap.set("n", "<leader>E", function()
+    vim.ui.input({ prompt = "File tree directory: ", completion = "dir" }, function(input)
+        if not input or input == "" then return end
+        local dir = vim.fn.fnamemodify(vim.fs.normalize(input), ":p")
+        if vim.fn.isdirectory(dir) == 0 then
+            vim.notify("Not a directory: " .. input, vim.log.levels.ERROR)
+            return
+        end
+        -- Drop the trailing slash, except on a root such as C:\ or /.
+        if vim.fn.fnamemodify(dir, ":h") ~= dir and not dir:match("^%a:[/\\]$") then
+            dir = dir:gsub("[/\\]+$", "")
+        end
+        require("neo-tree.command").execute({ action = "focus", dir = dir })
+    end)
+end, { silent = true, desc = "Open File Tree at directory" })
 
 vim.keymap.set("n", "<leader>gv", "<cmd>vertical Git<CR>", { silent = true, desc = "Vertical menu" })
 vim.keymap.set("n", "<leader>gm", "<cmd>Git<CR>", { silent = true, desc = "Menu" })
@@ -89,10 +105,9 @@ vim.keymap.set("n", "<leader>tg", function() ToggleTerminalCommand "lazygit" end
     { silent = true, desc = "Toggle terminal lazygit" })
 vim.keymap.set("n", "<leader>tp", function() ToggleTerminalCommand "python" end,
     { silent = true, desc = "Toggle terminal python" })
-vim.keymap.set("n", "<leader>to", function() ToggleTerminalCommand "powershell" end,
+vim.keymap.set("n", "<leader>to", function() ToggleTerminalCommand "pwsh" end,
     { silent = true, desc = "Toggle terminal powershell" })
 
-vim.keymap.set("t", "<esc",  "<C-\\><C-n>", { silent = true, desc = "Terminal normal mode" })
 vim.keymap.set("t", "jk",  "<C-\\><C-n>", { silent = true, desc = "Terminal normal mode" })
 vim.keymap.set("t", "<C-h>",  "<C-\\><C-n><C-W>h", { silent = true, desc = "Terminal left window navigation" })
 vim.keymap.set("t", "<C-j>",  "<C-\\><C-n><C-W>j", { silent = true, desc = "Terminal down window navigation" })
