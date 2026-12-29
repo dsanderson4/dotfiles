@@ -75,14 +75,9 @@ gated on `not vim.g.vscode` (UI/LSP/file-tree plugins that only make sense in a
 standalone terminal Neovim). When adding a plugin, decide which bucket it
 belongs in.
 
-`lua/plugins/packer/` is a leftover from a previous plugin manager (packer.nvim)
-and is not loaded by anything currently — treat it as historical reference, not
-live config.
-
 C# support is `roslyn.nvim` (`lua/plugins/roslyn.lua`) plus Mason-managed LSPs
 wired up in `lua/plugins/lspconfig.lua`; `after/ftplugin/cs.lua` holds C#-specific
-buffer settings. `easy-dotnet.lua` exists but is currently commented out of the
-plugin list in `lua/lazy/plugins.lua`.
+buffer settings.
 
 ## Windows Terminal (`windowsterminal/`)
 

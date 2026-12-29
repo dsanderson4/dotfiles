@@ -13,7 +13,6 @@ if not vim.g.vscode then
     require 'plugins/telescope',
     require 'plugins/lspconfig',
     require 'plugins/roslyn',
-    -- require 'plugins/easy-dotnet',
     require 'plugins/window-picker',
     require 'plugins/bufexplorer',
     require 'plugins/completion',

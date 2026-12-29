@@ -53,8 +53,7 @@
       end,
 
       -- If Mason installs the server, this may not be needed.
-      -- If you installed Roslyn manually via easy-dotnet's checkhealth command,
-      -- point this at the same binary:
+      -- If you installed Roslyn manually, point this at the binary:
       -- exe = "path/to/Microsoft.CodeAnalysis.LanguageServer",
 
       -- When multiple .sln files exist, search broadly and prompt to pick
