@@ -88,6 +88,9 @@
       },
       {
         "commandline": "C:\\tools\\neovim\\nvim-win64\\bin\\nvim.exe",
+        "environment": {
+          "NVIM_IDE": "1"
+        },
         "guid": "{0d64aa51-1493-424e-9654-1bb3f66a2c28}",
         "hidden": false,
         "icon": "%USERPROFILE%/dotfiles/windowsterminal/neovim.ico",

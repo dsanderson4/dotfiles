@@ -50,7 +50,8 @@ if wezterm.target_triple == "x86_64-pc-windows-msvc" then
     table.insert(config.launch_menu,
     {
         label = "Neovim",
-        args = { "nvim" }
+        args = { "nvim" },
+        set_environment_variables = { NVIM_IDE = "1" } -- see nvim settings/mode.lua
     })
     table.insert(config.launch_menu,
     {
@@ -90,7 +91,8 @@ elseif wezterm.target_triple == "x86_64-unknown-linux-gnu" then
     table.insert(config.launch_menu,
     {
         label = "Neovim",
-        args = { "nvim" }
+        args = { "nvim" },
+        set_environment_variables = { NVIM_IDE = "1" } -- see nvim settings/mode.lua
     })
     table.insert(config.launch_menu,
     {
@@ -135,7 +137,8 @@ elseif wezterm.target_triple == "x86_64-apple-darwin" or wezterm.target_triple =
     table.insert(config.launch_menu,
     {
         label = "Neovim",
-        args = { "nvim" }
+        args = { "nvim" },
+        set_environment_variables = { NVIM_IDE = "1" } -- see nvim settings/mode.lua
     })
     table.insert(config.launch_menu,
     {

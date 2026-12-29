@@ -1,5 +1,24 @@
 # Neovim
 
+## Startup modes
+
+`.config/nvim/lua/settings/mode.lua` sets `vim.g.ide_mode` at startup:
+
+| Launch | Mode |
+| --- | --- |
+| `NVIM_IDE=1` (Windows Terminal and WezTerm Neovim entries) | IDE |
+| `nvim` or `nvim some/dir`, at least 120 columns wide | IDE |
+| Anything else: files, piped stdin, a narrower window | Quick edit |
+
+IDE mode opens a vertical split (if there are 120 columns for it) and claims
+the server address that `v`/`vr`, Yazi, Vifm and Lazygit send files to. A quick
+edit does neither, so those tools can't target it. LSP runs in both modes.
+
+The left half of the split is a scratch buffer (`lua/settings/scratch.lua`),
+like Emacs' `*scratch*`: never saved, no prompt on exit. `<Enter>` runs the
+current line or selection as Lua. `:Scratch` opens it in the current window, in
+either mode.
+
 ## LSP key bindings
 
 These apply to every language server, Roslyn included. Buffer-local maps are

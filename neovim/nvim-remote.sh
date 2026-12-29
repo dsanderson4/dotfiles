@@ -6,10 +6,10 @@
 # Lazygit's edit command (lazygit/.config/lazygit/config.yml), and Yazi's
 # edit opener (yazi/.config/yazi/yazi.toml).
 #
-# The first Neovim started claims this socket via serverstart() in
-# neovim/.config/nvim/init.lua; the path here must match the one there.
-# With no server (or no files), runs Neovim in the current terminal instead,
-# and init.lua then makes that instance the server.
+# The first IDE-mode Neovim claims this socket via serverstart() in
+# neovim/.config/nvim/lua/settings/server.lua; the path here must match the one there.
+# With no server (or no files), runs Neovim in the current terminal instead;
+# with files that is a quick edit, which does not become the server.
 
 dir=${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}
 sock=${dir%/}/nvim-server.sock

@@ -2,8 +2,8 @@
 # counterpart of nvim-remote.sh. Used by Yazi's "edit" opener
 # (yazi/.config/yazi/yazi.toml).
 #
-# The first Neovim started claims this pipe via serverstart() in
-# neovim/.config/nvim/init.lua; the name here must match the one there.
+# The first IDE-mode Neovim claims this pipe via serverstart() in
+# neovim/.config/nvim/lua/settings/server.lua; the name here must match the one there.
 # With no server (or no files), runs Neovim in the current terminal instead.
 # The pipe is checked up front because "nvim --remote" with a missing server
 # falls back to a local Neovim in a way that can hang (see
