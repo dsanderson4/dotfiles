@@ -147,5 +147,6 @@
   "acPostLockMonitorTimeout": 60,
   "lockBeforeSuspend": true,
   "customThemeFile": "/home/dave/.config/dms/themes/tokyoNightNightMoon/theme.json",
-  "runUserMatugenTemplates": false
+  "runUserMatugenTemplates": false,
+  "useAutoLocation": true
 }
