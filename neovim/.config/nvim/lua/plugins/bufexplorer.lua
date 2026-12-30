@@ -1,5 +1,0 @@
-return {
-    {
-        "jlanzarotta/bufexplorer",
-    },
-}

@@ -69,7 +69,7 @@ list. Each plugin gets its own spec file under `lua/plugins/<name>.lua`,
 inlining specs in `plugins.lua`.
 
 This config is shared with the VS Code Neovim extension: `lua/lazy/plugins.lua`
-splits plugins into a small "shared" list (comment, hop, surround, bufdelete —
+splits plugins into a small "shared" list (comment, hop, surround —
 things that make sense inside VS Code too) always loaded, and a much larger list
 gated on `not vim.g.vscode` (UI/LSP/file-tree plugins that only make sense in a
 standalone terminal Neovim). When adding a plugin, decide which bucket it

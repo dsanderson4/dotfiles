@@ -3,7 +3,6 @@ local plugins = {
   require 'plugins/comment',
   require 'plugins/hop',
   require 'plugins/surround',
-  require 'plugins/bufdelete',
 }
 
 if not vim.g.vscode then
@@ -14,7 +13,7 @@ if not vim.g.vscode then
     require 'plugins/lspconfig',
     require 'plugins/roslyn',
     require 'plugins/window-picker',
-    require 'plugins/bufexplorer',
+    require 'plugins/snacks',
     require 'plugins/completion',
     require 'plugins/onedarkpro',
     require 'plugins/lualine',
