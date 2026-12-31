@@ -1,0 +1,53 @@
+#!/usr/bin/env zsh
+# Mount Box at ~/box with rclone. Undo with boxumount.
+
+emulate -R zsh
+
+usage="Usage: boxmount [-r]
+
+Mount Box at ~/box.
+
+  -r, --read-only   Don't allow changes to Box through the mount
+  -h, --help        Show this help"
+
+opts=()
+while (( $# )); do
+    case $1 in
+        -r|--read-only) opts+=(--read-only) ;;
+        -h|--help) print -r -- "$usage"; exit 0 ;;
+        *) print -ru2 -- "$usage"; exit 2 ;;
+    esac
+    shift
+done
+
+dir=$HOME/box
+mounted() { mount | grep -qF " on $dir " }
+
+(( $+commands[rclone] )) || { print -u2 "boxmount: rclone not found in PATH"; exit 1 }
+
+if mounted; then
+    if ls $dir >/dev/null 2>&1; then
+        print -r -- "Box is already mounted at $dir (run boxumount first to change options)"
+        exit 0
+    fi
+    # Left behind when rclone was killed instead of unmounted.
+    print -r -- "Clearing a dead mount at $dir"
+    boxumount=${0:A:h}/boxumount
+    $boxumount || exit 1
+fi
+
+mkdir -p $dir || exit 1
+files=($dir/*(DNY1))
+(( ! $#files )) || { print -ru2 -- "boxmount: $dir has files in it, so not mounting over them"; exit 1 }
+
+# boxumount uses this socket to wait for uploads. Only this user can reach it.
+run=${XDG_RUNTIME_DIR:-$HOME/.local/state}/boxmount
+mkdir -p $run && chmod 700 $run || exit 1
+rm -f $run/rc.sock
+
+# --daemon returns once the mount is ready. The write cache lets programs edit
+# files in place; uploads then happen in the background.
+rclone mount box: $dir --daemon --vfs-cache-mode writes --vfs-write-back 1s \
+    --rc --rc-addr unix://$run/rc.sock --rc-no-auth $opts ||
+    { print -u2 "boxmount: mount failed"; exit 1 }
+print -r -- "Box is mounted at $dir${opts:+ (read-only)}"

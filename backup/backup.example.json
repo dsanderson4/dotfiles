@@ -1,0 +1,10 @@
+{
+  "remote": "box:backups/my-machine",
+  "maxFileSizeMB": 250,
+  "keepArchiveDays": 90,
+  "exclude": ["node_modules/**", "__pycache__/**", ".DS_Store", ".localized", "*.photoslibrary/**"],
+  "jobs": [
+    { "name": "documents", "source": "~/Documents", "dest": "Documents" },
+    { "name": "projects", "source": "~/Projects", "dest": "Projects", "exclude": ["bin/**", "obj/**"] }
+  ]
+}

@@ -1,0 +1,45 @@
+#!/usr/bin/env zsh
+# Unmount Box from ~/box, including a dead mount left by a killed rclone.
+
+emulate -R zsh
+
+dir=$HOME/box
+mounted() { mount | grep -qF " on $dir " }
+
+mounted || { print -r -- "Box isn't mounted at $dir"; exit 0 }
+
+if (( $+commands[fusermount3] )); then
+    unmount=(fusermount3 -u) force=(fusermount3 -uz)
+else
+    unmount=(umount) force=(umount -f)    # macOS
+fi
+
+# Print how many files are still waiting to be uploaded.
+sock=${XDG_RUNTIME_DIR:-$HOME/.local/state}/boxmount/rc.sock
+pending() {
+    rclone rc --unix-socket $sock vfs/stats 2>/dev/null |
+        jq -e '.diskCache | .uploadsInProgress + .uploadsQueued' 2>/dev/null
+}
+
+if ls $dir >/dev/null 2>&1; then
+    sleep 0.5    # Let a file that was just closed join the queue
+    if n=$(pending); then
+        (( n )) && print -r -- "Waiting for $n upload(s) to finish (Ctrl-C to stay mounted)"
+        while (( n )); do
+            sleep 1
+            n=$(pending) || { print -u2 "boxumount: lost contact with rclone"; exit 1 }
+        done
+    else
+        print -u2 "boxumount: can't tell whether uploads have finished; check any files you just copied"
+    fi
+else
+    # Only force it when rclone is already gone; otherwise let it say it's busy.
+    unmount=($force)
+fi
+
+if ! $unmount $dir; then
+    print -ru2 -- "boxumount: couldn't unmount $dir. If it's busy, leave the folder in every"
+    print -ru2 -- "terminal and file manager, close any files open from it, and try again."
+    exit 1
+fi
+print -r -- "Box is unmounted"

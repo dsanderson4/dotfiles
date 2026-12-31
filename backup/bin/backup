@@ -1,0 +1,163 @@
+#!/usr/bin/env zsh
+# Back up the folders listed in ~/.config/backup/backup.json with rclone.
+# See backup/README.md in the dotfiles repo.
+
+emulate -R zsh
+setopt pipe_fail extended_glob no_unset
+zmodload zsh/datetime zsh/system
+
+usage() {
+    print -r -- "Usage: backup [-n] [-l] [-c FILE] [JOB...]
+
+Back up the given jobs, or all of them.
+
+  -n, --dry-run   Show what would change without changing anything
+  -l, --list      List the configured jobs
+  -c, --config    Config file (default: ~/.config/backup/backup.json)
+  -h, --help      Show this help"
+}
+
+warn() { print -ru2 -- "backup: $*" }
+die() { warn "$@"; exit 2 }
+
+config=${XDG_CONFIG_HOME:-$HOME/.config}/backup/backup.json
+dry_run=() list=0 wanted=()
+while (( $# )); do
+    case $1 in
+        -n|--dry-run) dry_run=(--dry-run) ;;
+        -l|--list) list=1 ;;
+        -c|--config) (( $# > 1 )) || die "$1 needs a file name"; config=$2; shift ;;
+        -h|--help) usage; exit 0 ;;
+        -*) usage >&2; exit 2 ;;
+        *) wanted+=("$1") ;;
+    esac
+    shift
+done
+
+for cmd in rclone jq; do
+    (( $+commands[$cmd] )) || die "$cmd not found in PATH"
+done
+[[ -r $config ]] || die "can't read $config (see backup.example.json in the dotfiles repo)"
+
+# Check the whole config before touching anything.
+jq -e '
+    def strings: type == "array" and all(.[]; type == "string");
+    (.remote | type == "string")
+    and ((.exclude // []) | strings)
+    and ((.maxFileSizeMB // 1) | type == "number" and . > 0)
+    and ((.keepArchiveDays // 1) | type == "number" and . > 0)
+    and (.jobs | type == "array" and length > 0)
+    and all(.jobs[]; (.name | type == "string") and (.source | type == "string")
+        and (.dest | type == "string") and ((.exclude // []) | strings))
+' $config >/dev/null || die "$config isn't valid (see backup.example.json)"
+
+remote=$(jq -r .remote $config)
+max_mb=$(jq -r '.maxFileSizeMB // 0 | floor' $config)
+keep_days=$(jq -r '.keepArchiveDays // 0 | floor' $config)
+
+# Everything is written under <remote>:backups/<machine>, never elsewhere.
+[[ $remote =~ '^[A-Za-z0-9_-]+:backups/[A-Za-z0-9_-][A-Za-z0-9._-]*$' ]] ||
+    die "remote must look like NAME:backups/MACHINE, not '$remote'"
+
+names=("${(@f)$(jq -r '.jobs[].name' $config)}")
+sources=("${(@f)$(jq -r '.jobs[].source' $config)}")
+dests=("${(@f)$(jq -r '.jobs[].dest' $config)}")
+(( $#names == $#sources && $#names == $#dests )) || die "names and paths can't contain newlines"
+[[ ${#${(u)names}} == $#names ]] || die "job names must be unique"
+
+for (( i = 1; i <= $#names; i++ )); do
+    case $sources[i] in
+        '~') sources[i]=$HOME ;;
+        '~/'*) sources[i]=$HOME/${sources[i]#\~/} ;;
+        /*) ;;
+        *) die "$names[i]: source must start with / or ~/" ;;
+    esac
+    [[ $dests[i] =~ '^[^/]+(/[^/]+)*$' && /$dests[i]/ != */(.|..)/* ]] ||
+        die "$names[i]: dest must be a relative path without . or .."
+    # Overlapping destinations would delete each other's files.
+    for (( j = 1; j < i; j++ )); do
+        a=${(L)dests[i]}/ b=${(L)dests[j]}/
+        [[ $a != "$b"* && $b != "$a"* ]] || die "$names[i] and $names[j] have overlapping dests"
+    done
+done
+
+for name in $wanted; do
+    (( ${names[(Ie)$name]} )) || die "no job named '$name' (try: backup --list)"
+done
+
+if (( list )); then
+    for (( i = 1; i <= $#names; i++ )); do
+        print -r -- "$names[i]: $sources[i] -> $remote/current/$dests[i]"
+    done
+    exit 0
+fi
+
+# Only one backup at a time.
+state=${XDG_STATE_HOME:-$HOME/.local/state}/backup
+mkdir -p $state && : >>$state/lock || die "can't write to $state"
+zsystem flock -t 0 $state/lock 2>/dev/null || die "another backup is running"
+
+strftime -s stamp %Y-%m-%dT%H%M%S $EPOCHSECONDS
+
+run_job() {
+    local name=$1 src=$2 dest=$3 pattern files
+    local -a filters found
+
+    # An unmounted or emptied source must not wipe the backup. macOS leaves
+    # .DS_Store and .localized in otherwise empty folders, so ignore those.
+    [[ -d $src ]] || { warn "$name: $src doesn't exist, skipping"; return 1 }
+    found=($src/*~*/(.DS_Store|.localized)(DNY1))
+    (( $#found )) || { warn "$name: $src is empty or unreadable, skipping"; return 1 }
+
+    while IFS= read -r pattern; do
+        [[ -n $pattern ]] && filters+=(--exclude "$pattern")
+    done < <(jq -r --arg n "$name" '(.exclude // [])[], (.jobs[] | select(.name == $n) | (.exclude // [])[])' $config)
+
+    print -r -- "==> $name: $src"
+    files=$(rclone lsf -R --files-only $filters -- "$src" 2>/dev/null | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
+    [[ -z $files ]] || warn "$name: names differing only in case may overwrite each other:"$'\n'"$files"
+
+    if (( max_mb )); then
+        files=$(rclone lsf -R --files-only $filters --min-size $(( max_mb * 1000000 + 1 ))B -- "$src" 2>/dev/null)
+        [[ -z $files ]] || warn "$name: NOT backed up, over $max_mb MB:"$'\n'"$files"
+        filters+=(--max-size $(( max_mb * 1000000 ))B)
+    fi
+
+    rclone sync $dry_run $filters -v --stats 0 \
+        --backup-dir "$remote/archive/$stamp/$dest" \
+        -- "$src" "$remote/current/$dest" || { warn "$name: rclone failed"; return 1 }
+}
+
+# Delete archive folders older than keepArchiveDays, by the date in their name.
+prune() {
+    local cutoff dir listing
+    strftime -s cutoff %Y-%m-%d $(( EPOCHSECONDS - keep_days * 86400 ))
+    listing=$(rclone lsf --dirs-only "$remote/archive" 2>&1)
+    case $? in
+        0) ;;
+        3) return 0 ;;  # Not found: nothing has been archived yet
+        *) warn "$listing"; return 1 ;;
+    esac
+    for dir in ${(f)listing}; do
+        dir=${dir%/}
+        [[ $dir == [0-9](#c4)-[0-9](#c2)-[0-9](#c2)T[0-9](#c6) ]] || continue
+        [[ ${dir%T*} < $cutoff ]] || continue
+        print -r -- "==> Removing old archive $dir"
+        rclone purge $dry_run "$remote/archive/$dir" || return 1
+    done
+}
+
+failed=()
+for (( i = 1; i <= $#names; i++ )); do
+    (( ! $#wanted || ${wanted[(Ie)$names[i]]} )) || continue
+    run_job "$names[i]" "$sources[i]" "$dests[i]" || failed+=("$names[i]")
+done
+
+if (( $#failed )); then
+    warn "FAILED: ${(j:, :)failed}"
+    exit 1
+fi
+if (( keep_days )); then
+    prune || { warn "couldn't clean up old archives"; exit 1 }
+fi
+print -r -- "Backup ${dry_run:+dry run }finished."

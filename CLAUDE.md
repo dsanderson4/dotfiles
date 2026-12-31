@@ -25,7 +25,7 @@ non-trivial changes in a given directory.
   See the tool's `README.md` for install-order caveats (e.g. PowerShell's
   requires deleting `$PROFILE` first).
 - **Linux/Mac/WSL/MSYS2**: use GNU Stow from the repo root for emacs, vim,
-  neovim, kitty, i3, rofi, noctalia, dux, zsh, yazi, and claude (each directory is already laid out as a stow package).
+  neovim, kitty, i3, rofi, noctalia, dux, zsh, yazi, backup, and claude (each directory is already laid out as a stow package).
   `claude/` is user-level Claude Code config (`~/.claude/settings.json`), not
   to be confused with the repo-root `.claude/` (project config for this repo).
   Stow packages that also contain repo-only files (`install.ps1`, etc.) have a
@@ -115,6 +115,10 @@ turns those into the real file.
 
 - `vim/.vim/`: plain `vimrc`/`gvimrc`, plugins via minpac under
   `.vim/pack/minpac/{start,opt}/`.
+- `backup/`: stow package of zsh scripts for `~/bin`: `boxmount`/`boxumount`
+  mount Box at `~/box` (Linux only for now), and `backup` runs rclone for the
+  jobs in `~/.config/backup/backup.json` (per-machine, untracked; see
+  `backup/backup.example.json`).
 - `vifm/.vifm/`: colorschemes under `colors/`, helper scripts under `scripts/`
   (see that directory's `README` for what each does).
 - `i3/`, `kitty/`, `wezterm/`: single main config file per tool
