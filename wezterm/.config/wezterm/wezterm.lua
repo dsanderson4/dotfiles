@@ -101,6 +101,11 @@ elseif wezterm.target_triple == "x86_64-unknown-linux-gnu" then
     })
     table.insert(config.launch_menu,
     {
+        label = "Sqlit",
+        args = { "sqlit" }
+    })
+    table.insert(config.launch_menu,
+    {
         label = "htop",
         args = { "htop" }
     })
@@ -147,6 +152,11 @@ elseif wezterm.target_triple == "x86_64-apple-darwin" or wezterm.target_triple =
     })
     table.insert(config.launch_menu,
     {
+        label = "Sqlit",
+        args = { "sqlit" }
+    })
+    table.insert(config.launch_menu,
+    {
         label = "htop",
         args = { "htop" }
     })
@@ -165,6 +175,44 @@ config.default_cwd = "~"
 
 -- For example, changing the color scheme:
 config.color_scheme = 'GruvboxDark'
+
+-- Add the rest of the "standard" tabs to the current window, after the shell
+-- tab it's run from: Lazygit, Neovim, and Yazi. Then split the shell tab into
+-- two side-by-side shells. Everything opens in the shell's current directory
+-- if WezTerm knows it. Like Open-StandardTabs for Windows Terminal
+-- (powershell/psinit/14-wt-layout.ps1), but without the Claude Code tab.
+local function open_standard_tabs(window, pane)
+    local mux_window = window:mux_window()
+    local first_tab = pane:tab()
+
+    local cwd = nil
+    local url = pane:get_current_working_dir()
+    if url then
+        -- Windows paths come back as /C:/dir; drop the leading slash.
+        cwd = url.file_path:gsub("^/(%a:)", "%1")
+    end
+
+    mux_window:spawn_tab { args = { "lazygit" }, cwd = cwd }
+    mux_window:spawn_tab {
+        args = { "nvim" },
+        cwd = cwd,
+        set_environment_variables = { NVIM_IDE = "1" } -- see nvim settings/mode.lua
+    }
+    mux_window:spawn_tab { args = { "yazi" }, cwd = cwd }
+
+    pane:split { direction = "Right", cwd = cwd }
+    first_tab:activate()
+    pane:activate() -- keep the focus in the original shell, not the new one
+end
+
+wezterm.on("augment-command-palette", function()
+    return {
+        {
+            brief = "Open standard tabs",
+            action = wezterm.action_callback(open_standard_tabs),
+        },
+    }
+end)
 
 config.keys = {
     {
@@ -229,6 +277,11 @@ config.keys = {
         key = "t",
         mods = "LEADER",
         action = act.ShowLauncher
+    },
+    {
+        key = "o",
+        mods = "LEADER",
+        action = wezterm.action_callback(open_standard_tabs)
     },
 }
 

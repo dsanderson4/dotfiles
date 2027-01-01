@@ -26,4 +26,21 @@ for f in "$@"; do
     esac
     shift
 done
+
+# If that Neovim is in WezTerm, switch to its tab, wherever it is: ask it for
+# the pane ID and mux socket that WezTerm put in its environment. Done before
+# opening the files so that any prompt Neovim shows (e.g. for a swap file) is
+# visible. Failure here shouldn't stop the files from opening.
+# --headless matters: in a terminal, --remote-expr otherwise starts the UI and
+# its escape codes end up in the output.
+if command -v wezterm >/dev/null 2>&1; then
+    info=$(nvim --headless --server "$sock" \
+        --remote-expr '$WEZTERM_PANE . " " . $WEZTERM_UNIX_SOCKET' 2>/dev/null)
+    pane=${info%% *}
+    if [ -n "$pane" ]; then
+        WEZTERM_UNIX_SOCKET=${info#* } wezterm cli --no-auto-start \
+            activate-pane --pane-id "$pane" >/dev/null 2>&1
+    fi
+fi
+
 exec nvim --server "$sock" --remote "$@"
