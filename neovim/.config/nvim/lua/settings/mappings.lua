@@ -10,26 +10,33 @@ vim.keymap.set("n", "<leader>xs",  "<cmd>w<cr>", { silent = true, desc ="Save" }
 vim.keymap.set("n", "<leader>xS",  "<cmd>wa<cr>", { silent = true, desc ="Save all" })
 vim.keymap.set("n", "<leader>xc",  "<cmd>qa<cr>", { silent = true, desc ="Quit" })
 
-vim.keymap.set("n", "<leader>ff", function() require("telescope.builtin").find_files() end,
+vim.keymap.set("n", "<leader>ff", function() require("snacks").picker.files() end,
     { silent = true, desc = "Search files" })
-vim.keymap.set("n", "<leader>fb", function() require("telescope.builtin").buffers() end,
+-- Same source as <leader>bl (with its mark/close keys), but starting in the
+-- search box rather than the list.
+vim.keymap.set("n", "<leader>fb", function() require("snacks").picker.buffers({ focus = "input" }) end,
     { silent = true, desc = "Search buffers" })
-vim.keymap.set("n", "<leader>fh", function() require("telescope.builtin").help_tags() end,
+vim.keymap.set("n", "<leader>fh", function() require("snacks").picker.help() end,
     { silent = true, desc = "Search help" })
-vim.keymap.set("n", "<leader>fm", function() require("telescope.builtin").marks() end,
+vim.keymap.set("n", "<leader>fm", function() require("snacks").picker.marks() end,
     { silent = true, desc = "Search marks" })
-vim.keymap.set("n", "<leader>fo", function() require("telescope.builtin").oldfiles() end,
+vim.keymap.set("n", "<leader>fo", function() require("snacks").picker.recent() end,
     { silent = true, desc = "Search history" })
-vim.keymap.set("n", "<leader>fw", function() require("telescope.builtin").live_grep() end,
+vim.keymap.set("n", "<leader>fw", function() require("snacks").picker.grep() end,
     { silent = true, desc = "Search words" })
-vim.keymap.set("n", "<C-s>", function() require("telescope.builtin").current_buffer_fuzzy_find() end,
+vim.keymap.set("n", "<leader>fz", function() require("snacks").picker.zoxide() end,
+    { silent = true, desc = "Change to zoxide directory" })
+vim.keymap.set("n", "<leader>fp", function()
+    require("snacks").picker.files({ cwd = require("lazy.core.config").options.root })
+end, { silent = true, desc = "Find plugin file" })
+vim.keymap.set("n", "<C-s>", function() require("snacks").picker.lines() end,
     { silent = true, desc = "Search words" })
 
-vim.keymap.set("n", "<leader>lG", function() require("telescope.builtin").lsp_workspace_symbols() end,
+vim.keymap.set("n", "<leader>lG", function() require("snacks").picker.lsp_workspace_symbols() end,
     { silent = true, desc = "Workspace symbols" })
-vim.keymap.set("n", "<leader>lR", function() require("telescope.builtin").lsp_references() end,
+vim.keymap.set("n", "<leader>lR", function() require("snacks").picker.lsp_references() end,
     { silent = true, desc = "References" })
-vim.keymap.set("n", "<leader>lD", function() require("telescope.builtin").diagnostics() end,
+vim.keymap.set("n", "<leader>lD", function() require("snacks").picker.diagnostics() end,
     { silent = true, desc = "Diagnostics" })
 
 vim.keymap.set("n", "<leader>lI",  "<cmd>Mason<cr>", { silent = true, desc ="LSP installer" })

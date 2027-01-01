@@ -1,7 +1,9 @@
--- Used for closing buffers without closing their windows (<leader>bk), and for
--- its buffer picker as an IBuffer-like list on <leader>bl (see
--- settings/mappings.lua). d marks, x closes the marked buffers (or the one
--- under the cursor), o or w opens in a picked window, / or i searches.
+-- Used for closing buffers without closing their windows (<leader>bk), and as
+-- the fuzzy finder for files, grep, LSP results, zoxide, etc. (see
+-- settings/mappings.lua and plugins/lspconfig.lua). Its buffer picker doubles
+-- as an IBuffer-like list on <leader>bl: d marks, x closes the marked buffers
+-- (or the one under the cursor), o or w opens in a picked window, / or i
+-- searches.
 
 -- Windows a buffer can be opened in: not neo-tree, terminals, or floats. The
 -- picker's own windows are floats, and still exist while it's hidden.
@@ -45,7 +47,20 @@ return {
   opts = {
     picker = {
       ui_select = false, -- leave vim.ui.select alone
+      -- Preview below the list, search box on top (as Telescope was set up).
+      layout = { preset = "vertical" },
       sources = {
+        zoxide = {
+          -- Change directory and show it in neo-tree, instead of the default
+          -- of opening a session or a file picker there.
+          confirm = function(picker, item)
+            picker:close()
+            if not item then return end
+            local dir = require("snacks").picker.util.dir(item)
+            vim.fn.chdir(dir)
+            require("neo-tree.command").execute({ action = "focus", dir = dir })
+          end,
+        },
         buffers = {
           focus = "list",
           nofile = true, -- include *scratch*

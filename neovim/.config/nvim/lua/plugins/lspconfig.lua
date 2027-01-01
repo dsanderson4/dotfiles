@@ -24,16 +24,24 @@ return {
             vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
           end
 
-          map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
+          -- Wrapped so snacks is only required when a key is pressed, and the
+          -- picker doesn't receive the keymap's arguments as options.
+          local pick = function(name)
+            return function() require('snacks').picker[name]() end
+          end
 
-          map("grr", require("telescope.builtin").lsp_references, '[G]oto [R]eferences')
-          map("gri", require("telescope.builtin").lsp_implementations, '[G]oto [I]mplementation')
-          map("grt", require("telescope.builtin").lsp_type_definitions, 'Type [D]efinition')
+          map('gd', pick('lsp_definitions'), '[G]oto [D]efinition')
+
+          map("grr", pick('lsp_references'), '[G]oto [R]eferences')
+          map("gri", pick('lsp_implementations'), '[G]oto [I]mplementation')
+          map("grt", pick('lsp_type_definitions'), 'Type [D]efinition')
           map("grn", vim.lsp.buf.rename, '[R]e[n]ame')
           map("gra", vim.lsp.buf.code_action, '[C]ode [A]ction', { 'n', 'x' })
 
-          map('gsd', require('telescope.builtin').lsp_document_symbols, '[D]ocument [S]ymbols')
-          map('gsw', require('telescope.builtin').lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
+          map('gsd', pick('lsp_symbols'), '[D]ocument [S]ymbols')
+          -- Live by default: re-queries the server as you type, like
+          -- Telescope's lsp_dynamic_workspace_symbols.
+          map('gsw', pick('lsp_workspace_symbols'), '[W]orkspace [S]ymbols')
           map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
           local client = vim.lsp.get_client_by_id(event.data.client_id)

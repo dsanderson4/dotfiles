@@ -1,9 +1,6 @@
  return {
   "seblj/roslyn.nvim",
   ft = "cs",
-  dependencies = {
-    "nvim-telescope/telescope.nvim",
-  },
   config = function()
     -- roslyn.nvim only remembers the `:Roslyn target` choice for the current
     -- session (in vim.g). Persist it per solution directory instead, so a

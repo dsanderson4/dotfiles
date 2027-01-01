@@ -62,6 +62,13 @@ return {
         ["l"] = { expand_or_open, desc = "expand_or_open" },
         ["L"] = "focus_preview", -- default is l
         ["<cr>"] = "open_with_window_picker", -- same as w
+        -- Zoxide directory picker, which re-roots this tree at the pick. Here
+        -- because <leader>fz doesn't work in the tree: neo-tree's own <space>
+        -- and f mappings take the keys first.
+        ["Z"] = {
+          function() require("snacks").picker.zoxide() end,
+          desc = "zoxide",
+        },
       },
     },
     filesystem = {
