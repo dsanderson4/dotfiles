@@ -5,7 +5,7 @@ where possible:
 
 | Software                      | Windows | Linux | Mac | WSL | MSYS2  |
 |-------------------------------|---------|-------|-----|-----|--------|
-| Backup (rclone)               |         | X     | X   | X   |        |
+| Backup (rclone)               | X       | X     | X   | X   |        |
 | Claude Code                   | X       | X     | X   | X   |        |
 | Emacs                         | X       | X     | X   | X   |        |
 | Vim                           | X       | X     | X   | X   | X      |
@@ -33,7 +33,7 @@ create the necessary symbolic links for emacs, vim, neovim, kitty, lazygit, i3,
 hyprland, waybar, noctalia, dux, rofi, yazi, sqlit, backup, and claude (see `lazygit/README.md` for a Mac-specific caveat and
 `claude/README.md` before stowing claude). In Windows, run the
 "install.ps1" script in each tool's directory (emacs, vim, neovim, vifm, vsvim,
-wezterm, powershell, vscode, lazygit, yazi, sqlit, claude). These scripts assume that this repository
+wezterm, powershell, vscode, lazygit, yazi, sqlit, backup, claude). These scripts assume that this repository
 is cloned to ~/dotfiles; also they depend on a Windows "sudo" program that can
 be found here: <https://github.com/gerardog/gsudo>.
 

@@ -118,7 +118,9 @@ turns those into the real file.
 - `backup/`: stow package of zsh scripts for `~/bin`: `boxmount`/`boxumount`
   mount Box at `~/box` (`rclone mount` on Linux, `rclone nfsmount` on macOS), and `backup` runs rclone for the
   jobs in `~/.config/backup/backup.json` (per-machine, untracked; see
-  `backup/backup.example.json`).
+  `backup/backup.example.json`). `backup.ps1` is the Windows port of `backup`;
+  keep their behavior and config format in step. Windows has no `boxmount`
+  because Box Drive provides `~/Box` there.
 - `vifm/.vifm/`: colorschemes under `colors/`, helper scripts under `scripts/`
   (see that directory's `README` for what each does).
 - `i3/`, `kitty/`, `wezterm/`: single main config file per tool

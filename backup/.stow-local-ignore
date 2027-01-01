@@ -16,3 +16,5 @@ _darcs
 ^/LICENSE.*
 ^/COPYING
 ^/backup\.example\.json
+^/backup\.ps1
+^/install\.ps1
