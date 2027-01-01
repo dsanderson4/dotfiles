@@ -45,9 +45,13 @@ run=${XDG_RUNTIME_DIR:-$HOME/.local/state}/boxmount
 mkdir -p $run && chmod 700 $run || exit 1
 rm -f $run/rc.sock
 
+# Homebrew's rclone can't do FUSE mounts on macOS, but nfsmount (which uses the
+# built-in NFS client, no macFUSE needed) works.
+[[ $OSTYPE == darwin* ]] && cmd=nfsmount || cmd=mount
+
 # --daemon returns once the mount is ready. The write cache lets programs edit
 # files in place; uploads then happen in the background.
-rclone mount box: $dir --daemon --vfs-cache-mode writes --vfs-write-back 1s \
+rclone $cmd box: $dir --daemon --vfs-cache-mode writes --vfs-write-back 1s \
     --rc --rc-addr unix://$run/rc.sock --rc-no-auth $opts ||
     { print -u2 "boxmount: mount failed"; exit 1 }
 print -r -- "Box is mounted at $dir${opts:+ (read-only)}"

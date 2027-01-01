@@ -1,8 +1,7 @@
 # Backup
 
 `backup` copies the folders listed in `~/.config/backup/backup.json` to cloud
-storage with [rclone](https://rclone.org/). Linux and Mac only so far, and not yet
-tested on a Mac.
+storage with [rclone](https://rclone.org/). Linux and Mac only so far.
 
 ## Setup
 
@@ -48,9 +47,8 @@ Without `-r`, changing or deleting files in `~/box` does the same in Box. Use
 `boxumount` rather than killing rclone, which leaves a dead mount behind (both
 scripts can clear one). `backup` doesn't use the mount.
 
-These need `fuse3` and are for Linux. They aren't ready for a Mac: `rclone mount`
-waits a fixed 60 seconds there by default, and `rclone nfsmount`, which rclone
-recommends on macOS, isn't used yet.
+On Linux these need `fuse3`. On a Mac they use `rclone nfsmount` instead, which
+needs nothing extra. Homebrew's rclone can't do `rclone mount` on macOS.
 
 ## Config
 

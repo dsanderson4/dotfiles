@@ -116,7 +116,7 @@ turns those into the real file.
 - `vim/.vim/`: plain `vimrc`/`gvimrc`, plugins via minpac under
   `.vim/pack/minpac/{start,opt}/`.
 - `backup/`: stow package of zsh scripts for `~/bin`: `boxmount`/`boxumount`
-  mount Box at `~/box` (Linux only for now), and `backup` runs rclone for the
+  mount Box at `~/box` (`rclone mount` on Linux, `rclone nfsmount` on macOS), and `backup` runs rclone for the
   jobs in `~/.config/backup/backup.json` (per-machine, untracked; see
   `backup/backup.example.json`).
 - `vifm/.vifm/`: colorschemes under `colors/`, helper scripts under `scripts/`
