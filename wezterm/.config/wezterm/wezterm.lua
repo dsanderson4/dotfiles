@@ -126,8 +126,12 @@ elseif wezterm.target_triple == "x86_64-apple-darwin" or wezterm.target_triple =
     -- not via a login shell, so add Homebrew (Apple Silicon and Intel
     -- prefixes) for them and anything they spawn, e.g. vifm's
     -- executable('nvim') check and neovim/nvim-remote.sh.
+    -- Lazygit on macOS reads ~/Library/Application Support/lazygit rather
+    -- than the stowed ~/.config/lazygit, and a Lazygit tab doesn't go
+    -- through zsh (which sets this too, in 00-init.zsh), so set it here.
     config.set_environment_variables = {
         PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:" .. (os.getenv("PATH") or "/usr/bin:/bin:/usr/sbin:/sbin"),
+        LG_CONFIG_FILE = wezterm.home_dir .. "/.config/lazygit/config.yml",
     }
 
     table.insert(config.launch_menu,

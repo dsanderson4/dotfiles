@@ -10,9 +10,11 @@ on Linux, where Lazygit reads `~/.config/lazygit/config.yml`.
   since `state.yml` (recent repos, custom command history) lives alongside it
   and is machine-specific runtime state, not something to track in the repo.
 - **Mac**: Lazygit defaults to `~/Library/Application Support/lazygit`, not
-  `~/.config`, so plain `stow` won't land in the right place. Set
-  `XDG_CONFIG_HOME=~/.config` (Lazygit honors it on all platforms) before
-  running Lazygit, then stow as usual.
+  `~/.config`, so plain `stow` won't land in the right place. Stow as usual;
+  `zsh/.config/zsh/00-init.zsh` sets `LG_CONFIG_FILE=~/.config/lazygit/config.yml`
+  on macOS so Lazygit reads the stowed file, and `wezterm.lua` sets it for
+  WezTerm's Lazygit tabs, which run Lazygit directly rather than through zsh.
+  (Check with `echo $LG_CONFIG_FILE` in the Lazygit tab's environment.)
 
 ## Editing in Neovim
 
